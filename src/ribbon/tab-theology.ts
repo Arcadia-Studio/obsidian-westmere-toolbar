@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { BIBLE_TRANSLATIONS } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
@@ -13,7 +13,7 @@ import {
 } from '../features/editor-commands';
 import { setIcon } from 'obsidian';
 
-export function buildTheologyTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildTheologyTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// The theology tab is a premium feature
 	if (!plugin.isPremium) {
 		buildLockedPanel(plugin, container);
@@ -114,18 +114,18 @@ export function buildTheologyTab(plugin: ArcadiaPluginInterface, container: HTML
 	addGroup(container, 'Hover lookup', hoverBtns);
 }
 
-function buildLockedPanel(plugin: ArcadiaPluginInterface, container: HTMLElement): void {
-	const panel = container.createDiv({ cls: 'arcadia-premium-panel' });
+function buildLockedPanel(plugin: WestmerePluginInterface, container: HTMLElement): void {
+	const panel = container.createDiv({ cls: 'westmere-premium-panel' });
 
-	const iconEl = panel.createSpan({ cls: 'arcadia-premium-panel-icon' });
+	const iconEl = panel.createSpan({ cls: 'westmere-premium-panel-icon' });
 	setIcon(iconEl, 'lock');
 
 	panel.createSpan({
-		cls: 'arcadia-premium-panel-text',
+		cls: 'westmere-premium-panel-text',
 		text: 'The theology tab (scripture blocks, hover lookup, commentary) is a premium feature.',
 	});
 
-	const unlockBtn = panel.createEl('button', { cls: 'arcadia-btn arcadia-premium-panel-btn', text: 'Unlock premium' });
+	const unlockBtn = panel.createEl('button', { cls: 'westmere-btn westmere-premium-panel-btn', text: 'Unlock premium' });
 	unlockBtn.addEventListener('click', (e) => {
 		e.preventDefault();
 		e.stopPropagation();
@@ -133,21 +133,21 @@ function buildLockedPanel(plugin: ArcadiaPluginInterface, container: HTMLElement
 	});
 }
 
-function openScriptureDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openScriptureDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Insert scripture block' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Insert scripture block' });
 
 	// Current translation indicator
-	const currentEl = dropdown.createDiv({ cls: 'arcadia-dropdown-subtitle' });
+	const currentEl = dropdown.createDiv({ cls: 'westmere-dropdown-subtitle' });
 	currentEl.createSpan({ text: `Current: ${plugin.settings.scriptureTranslation}` });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-divider' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-divider' });
 
 	// Insert block with current translation
-	const insertItem = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+	const insertItem = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 	const insertIcon = insertItem.createSpan();
 	setIcon(insertIcon, 'book-open');
 	insertItem.createSpan({ text: `Insert block (${plugin.settings.scriptureTranslation})` });
@@ -159,16 +159,16 @@ function openScriptureDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLEleme
 		closeDropdowns(plugin);
 	});
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-divider' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-divider' });
 
 	// Translation switcher section
-	dropdown.createDiv({ cls: 'arcadia-dropdown-section-label', text: 'Switch translation' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-section-label', text: 'Switch translation' });
 
 	for (const [abbr, fullName] of Object.entries(BIBLE_TRANSLATIONS)) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		if (abbr === plugin.settings.scriptureTranslation) {
-			item.classList.add('arcadia-dropdown-item-active');
+			item.classList.add('westmere-dropdown-item-active');
 		}
 
 		const iconSpan = item.createSpan();
@@ -176,7 +176,7 @@ function openScriptureDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLEleme
 
 		item.createSpan({ text: abbr });
 
-		item.createSpan({ cls: 'arcadia-dropdown-item-hint', text: fullName });
+		item.createSpan({ cls: 'westmere-dropdown-item-hint', text: fullName });
 
 		item.addEventListener('click', (e) => {
 			e.preventDefault();

@@ -1,12 +1,12 @@
 /* ============================================================================
-   ARCADIA TOOLBAR v3.0 - TABBED RIBBON + TOC
+   WESTMERE TOOLBAR v3.0 - TABBED RIBBON + TOC
    ============================================================================ */
 
 /* ============================================================================
    RIBBON CONTAINER
    ============================================================================ */
 
-.arcadia-ribbon {
+.westmere-ribbon {
 	display: flex;
 	flex-direction: column;
 	background: var(--background-secondary);
@@ -22,14 +22,14 @@
    ribbon's height and the content area could scroll. Once it scrolled, the note's bottom was cut
    off, and editor panels that stick to the top (such as the Aloud read-aloud player) were drawn
    over the ribbon's tabs. Stacking the ribbon and the view in a column keeps the view below it. */
-.view-content.arcadia-ribbon-host {
+.view-content.westmere-ribbon-host {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
 }
 
-.view-content.arcadia-ribbon-host > .markdown-source-view,
-.view-content.arcadia-ribbon-host > .markdown-reading-view {
+.view-content.westmere-ribbon-host > .markdown-source-view,
+.view-content.westmere-ribbon-host > .markdown-reading-view {
 	/* A zero basis lets the view take the space left under the ribbon, even where Obsidian
 	   sets the reading view's height to 100% inline */
 	flex: 1 1 0;
@@ -41,14 +41,14 @@
    TAB BAR
    ============================================================================ */
 
-.arcadia-ribbon-tabbar-wrapper {
+.westmere-ribbon-tabbar-wrapper {
 	display: flex;
 	align-items: stretch;
 	background: var(--background-secondary-alt);
 	border-bottom: 1px solid var(--background-modifier-border);
 	position: relative;
 }
-.arcadia-ribbon-tabbar {
+.westmere-ribbon-tabbar {
 	display: flex;
 	gap: 2px;
 	padding: 4px 8px 0;
@@ -57,10 +57,10 @@
 	flex: 1;
 	min-width: 0;
 }
-.arcadia-ribbon-tabbar::-webkit-scrollbar {
+.westmere-ribbon-tabbar::-webkit-scrollbar {
 	display: none; /* Chrome */
 }
-.arcadia-tab-scroll-btn {
+.westmere-tab-scroll-btn {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -75,20 +75,20 @@
 	pointer-events: none;
 	transition: opacity 0.15s;
 }
-.arcadia-tab-scroll-btn.arcadia-tab-scroll-visible {
+.westmere-tab-scroll-btn.westmere-tab-scroll-visible {
 	opacity: 1;
 	pointer-events: auto;
 }
-.arcadia-tab-scroll-btn:hover {
+.westmere-tab-scroll-btn:hover {
 	color: var(--text-normal);
 	background: var(--background-modifier-hover);
 }
-.arcadia-tab-scroll-btn svg {
+.westmere-tab-scroll-btn svg {
 	width: 14px;
 	height: 14px;
 }
 
-.arcadia-ribbon-tab {
+.westmere-ribbon-tab {
 	display: flex;
 	align-items: center;
 	gap: 4px;
@@ -105,12 +105,12 @@
 	bottom: -1px;
 }
 
-.arcadia-ribbon-tab:hover {
+.westmere-ribbon-tab:hover {
 	background: var(--background-modifier-hover);
 	color: var(--text-normal);
 }
 
-.arcadia-ribbon-tab-active {
+.westmere-ribbon-tab-active {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 	font-weight: 600;
@@ -118,16 +118,16 @@
 	border-bottom: 1px solid var(--interactive-accent);
 	border-radius: 4px 4px 0 0;
 }
-.arcadia-ribbon-tab-active .arcadia-ribbon-tab-icon svg {
+.westmere-ribbon-tab-active .westmere-ribbon-tab-icon svg {
 	color: var(--text-on-accent);
 }
 
-.arcadia-ribbon-tab-icon {
+.westmere-ribbon-tab-icon {
 	display: flex;
 	align-items: center;
 }
 
-.arcadia-ribbon-tab-icon svg {
+.westmere-ribbon-tab-icon svg {
 	width: 14px;
 	height: 14px;
 }
@@ -136,7 +136,7 @@
    TAB CONTENT
    ============================================================================ */
 
-.arcadia-ribbon-content {
+.westmere-ribbon-content {
 	display: flex;
 	align-items: flex-start;
 	gap: 0;
@@ -146,11 +146,11 @@
 	scrollbar-width: thin;
 }
 
-.arcadia-ribbon-content::-webkit-scrollbar {
+.westmere-ribbon-content::-webkit-scrollbar {
 	height: 3px;
 }
 
-.arcadia-ribbon-content::-webkit-scrollbar-thumb {
+.westmere-ribbon-content::-webkit-scrollbar-thumb {
 	background: var(--background-modifier-border);
 	border-radius: 3px;
 }
@@ -159,7 +159,7 @@
    BUTTON GROUPS
    ============================================================================ */
 
-.arcadia-group {
+.westmere-group {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -168,14 +168,14 @@
 	min-width: 0;
 }
 
-.arcadia-group-buttons {
+.westmere-group-buttons {
 	display: flex;
 	align-items: center;
 	gap: 2px;
 	flex-wrap: nowrap;
 }
 
-.arcadia-group-label {
+.westmere-group-label {
 	font-size: 10px;
 	color: var(--text-faint);
 	text-align: center;
@@ -184,7 +184,7 @@
 	padding-bottom: 2px;
 }
 
-.arcadia-group-separator {
+.westmere-group-separator {
 	width: 1px;
 	height: 44px;
 	margin: 0 4px;
@@ -197,7 +197,7 @@
    BUTTONS
    ============================================================================ */
 
-.arcadia-btn {
+.westmere-btn {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -213,37 +213,37 @@
 	position: relative;
 }
 
-.arcadia-btn:hover {
+.westmere-btn:hover {
 	background: var(--background-modifier-hover);
 	color: var(--text-normal);
 	border-color: var(--background-modifier-border);
 }
 
-.arcadia-btn:active {
+.westmere-btn:active {
 	background: var(--background-modifier-active-hover);
 	transform: scale(0.95);
 }
 
-.arcadia-btn-active {
+.westmere-btn-active {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
 
-.arcadia-btn-active:hover {
+.westmere-btn-active:hover {
 	background: var(--interactive-accent-hover);
 	color: var(--text-on-accent);
 }
 
-.arcadia-btn-disabled {
+.westmere-btn-disabled {
 	opacity: 0.35;
 	cursor: not-allowed;
 	pointer-events: none;
 }
 
-.arcadia-ai-btn {
+.westmere-ai-btn {
 	position: relative;
 }
-.arcadia-ai-btn::after {
+.westmere-ai-btn::after {
 	content: '✦';
 	position: absolute;
 	top: 1px;
@@ -254,7 +254,7 @@
 	pointer-events: none;
 }
 
-.arcadia-btn svg {
+.westmere-btn svg {
 	width: 16px;
 	height: 16px;
 }
@@ -263,24 +263,24 @@
    COLOR BUTTONS
    ============================================================================ */
 
-.arcadia-color-btn {
+.westmere-color-btn {
 	gap: 2px;
 	padding: 0 6px;
 	flex-direction: column;
 }
 
-.arcadia-color-icon {
+.westmere-color-icon {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
 
-.arcadia-color-icon svg {
+.westmere-color-icon svg {
 	width: 14px;
 	height: 14px;
 }
 
-.arcadia-color-bar {
+.westmere-color-bar {
 	width: 18px;
 	height: 3px;
 	border-radius: 1px;
@@ -291,7 +291,7 @@
    HEADING BUTTON
    ============================================================================ */
 
-.arcadia-heading-btn {
+.westmere-heading-btn {
 	gap: 2px;
 	padding: 0 8px;
 }
@@ -300,12 +300,12 @@
    SCRIPTURE BUTTON
    ============================================================================ */
 
-.arcadia-scripture-btn {
+.westmere-scripture-btn {
 	gap: 4px;
 	padding: 0 8px;
 }
 
-.arcadia-scripture-label {
+.westmere-scripture-label {
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--text-muted);
@@ -315,14 +315,14 @@
    DROPDOWN ARROW
    ============================================================================ */
 
-.arcadia-dropdown-arrow {
+.westmere-dropdown-arrow {
 	display: flex;
 	align-items: center;
 	opacity: 0.5;
 	margin-left: 1px;
 }
 
-.arcadia-dropdown-arrow svg {
+.westmere-dropdown-arrow svg {
 	width: 10px;
 	height: 10px;
 }
@@ -331,7 +331,7 @@
    DROPDOWN WRAPPER
    ============================================================================ */
 
-.arcadia-dropdown-wrapper {
+.westmere-dropdown-wrapper {
 	position: relative;
 	display: inline-flex;
 }
@@ -340,7 +340,7 @@
    DROPDOWN MENU
    ============================================================================ */
 
-.arcadia-dropdown-menu {
+.westmere-dropdown-menu {
 	position: fixed;
 	padding: 8px;
 	background: var(--background-primary);
@@ -351,7 +351,7 @@
 	min-width: 200px;
 }
 
-.arcadia-dropdown-title {
+.westmere-dropdown-title {
 	font-size: 11px;
 	font-weight: 600;
 	color: var(--text-muted);
@@ -365,13 +365,13 @@
    COLOR GRID
    ============================================================================ */
 
-.arcadia-color-grid {
+.westmere-color-grid {
 	display: grid;
 	grid-template-columns: repeat(10, 1fr);
 	gap: 3px;
 }
 
-.arcadia-color-swatch {
+.westmere-color-swatch {
 	width: 20px;
 	height: 20px;
 	border: 1px solid var(--background-modifier-border);
@@ -385,7 +385,7 @@
 	justify-content: center;
 }
 
-.arcadia-color-swatch:hover {
+.westmere-color-swatch:hover {
 	transform: scale(1.3);
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 	z-index: 1;
@@ -396,12 +396,12 @@
    HEADING DROPDOWN
    ============================================================================ */
 
-.arcadia-heading-menu {
+.westmere-heading-menu {
 	min-width: 180px;
 	padding: 4px;
 }
 
-.arcadia-heading-item {
+.westmere-heading-item {
 	display: block;
 	width: 100%;
 	padding: 6px 10px;
@@ -414,31 +414,31 @@
 	transition: background 0.1s ease;
 }
 
-.arcadia-heading-item:hover {
+.westmere-heading-item:hover {
 	background: var(--background-modifier-hover);
 }
 
-.arcadia-heading-preview {
+.westmere-heading-preview {
 	display: block;
 }
 
-.arcadia-h1 { font-size: 20px; font-weight: 700; }
-.arcadia-h2 { font-size: 17px; font-weight: 700; }
-.arcadia-h3 { font-size: 15px; font-weight: 600; }
-.arcadia-h4 { font-size: 13px; font-weight: 600; }
-.arcadia-h5 { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-.arcadia-h6 { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.westmere-h1 { font-size: 20px; font-weight: 700; }
+.westmere-h2 { font-size: 17px; font-weight: 700; }
+.westmere-h3 { font-size: 15px; font-weight: 600; }
+.westmere-h4 { font-size: 13px; font-weight: 600; }
+.westmere-h5 { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.westmere-h6 { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
 /* ============================================================================
    ALIGNMENT GRID
    ============================================================================ */
 
-.arcadia-align-grid {
+.westmere-align-grid {
 	display: flex;
 	gap: 4px;
 }
 
-.arcadia-align-button {
+.westmere-align-button {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -452,13 +452,13 @@
 	transition: all 0.12s ease;
 }
 
-.arcadia-align-button:hover {
+.westmere-align-button:hover {
 	background: var(--background-modifier-hover);
 	color: var(--text-normal);
 	border-color: var(--interactive-accent);
 }
 
-.arcadia-align-button svg {
+.westmere-align-button svg {
 	width: 18px;
 	height: 18px;
 }
@@ -467,12 +467,12 @@
    SCRIPTURE DROPDOWN
    ============================================================================ */
 
-.arcadia-scripture-menu {
+.westmere-scripture-menu {
 	min-width: 280px;
 	padding: 4px;
 }
 
-.arcadia-scripture-quick {
+.westmere-scripture-quick {
 	display: block;
 	width: 100%;
 	padding: 8px 10px;
@@ -487,17 +487,17 @@
 	transition: opacity 0.12s ease;
 }
 
-.arcadia-scripture-quick:hover {
+.westmere-scripture-quick:hover {
 	opacity: 0.9;
 }
 
-.arcadia-scripture-menu hr {
+.westmere-scripture-menu hr {
 	border: none;
 	border-top: 1px solid var(--background-modifier-border);
 	margin: 6px 0;
 }
 
-.arcadia-scripture-item {
+.westmere-scripture-item {
 	display: flex;
 	gap: 8px;
 	align-items: center;
@@ -513,16 +513,16 @@
 	transition: background 0.1s ease;
 }
 
-.arcadia-scripture-item:hover {
+.westmere-scripture-item:hover {
 	background: var(--background-modifier-hover);
 }
 
-.arcadia-scripture-active {
+.westmere-scripture-active {
 	background: var(--background-modifier-hover);
 	font-weight: 600;
 }
 
-.arcadia-scripture-item strong {
+.westmere-scripture-item strong {
 	min-width: 40px;
 	color: var(--interactive-accent);
 }
@@ -531,7 +531,7 @@
    WORD COUNT
    ============================================================================ */
 
-.arcadia-word-count {
+.westmere-word-count {
 	font-size: 11px;
 	color: var(--text-muted);
 	padding: 4px 8px;
@@ -542,39 +542,39 @@
    TABLE OF CONTENTS - SIDEBAR VIEW (Document Outline)
    ============================================================================ */
 
-.arcadia-toc-container .view-content {
+.westmere-toc-container .view-content {
 	padding: 0;
 }
 
-.arcadia-toc-header {
+.westmere-toc-header {
 	padding: 12px 14px 8px;
 	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.arcadia-toc-title-row {
+.westmere-toc-title-row {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 }
 
-.arcadia-toc-header-icon {
+.westmere-toc-header-icon {
 	display: flex;
 	color: var(--interactive-accent);
 }
 
-.arcadia-toc-header-icon svg {
+.westmere-toc-header-icon svg {
 	width: 16px;
 	height: 16px;
 }
 
-.arcadia-toc-title {
+.westmere-toc-title {
 	font-size: 13px;
 	font-weight: 700;
 	color: var(--text-normal);
 	letter-spacing: 0.3px;
 }
 
-.arcadia-toc-filename {
+.westmere-toc-filename {
 	font-size: 11px;
 	color: var(--text-faint);
 	margin-top: 4px;
@@ -584,11 +584,11 @@
 }
 
 /* TOC List */
-.arcadia-toc-list {
+.westmere-toc-list {
 	padding: 6px 0;
 }
 
-.arcadia-toc-item {
+.westmere-toc-item {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -598,29 +598,29 @@
 	border-left: 3px solid transparent;
 }
 
-.arcadia-toc-item:hover {
+.westmere-toc-item:hover {
 	background: var(--background-modifier-hover);
 }
 
-.arcadia-toc-active {
+.westmere-toc-active {
 	background: var(--background-modifier-hover);
 	border-left-color: var(--interactive-accent);
 }
 
-.arcadia-toc-active .arcadia-toc-text {
+.westmere-toc-active .westmere-toc-text {
 	color: var(--interactive-accent);
 	font-weight: 600;
 }
 
 /* Heading level indentation */
-.arcadia-toc-level-1 { padding-left: 14px; }
-.arcadia-toc-level-2 { padding-left: 28px; }
-.arcadia-toc-level-3 { padding-left: 42px; }
-.arcadia-toc-level-4 { padding-left: 56px; }
-.arcadia-toc-level-5 { padding-left: 70px; }
-.arcadia-toc-level-6 { padding-left: 84px; }
+.westmere-toc-level-1 { padding-left: 14px; }
+.westmere-toc-level-2 { padding-left: 28px; }
+.westmere-toc-level-3 { padding-left: 42px; }
+.westmere-toc-level-4 { padding-left: 56px; }
+.westmere-toc-level-5 { padding-left: 70px; }
+.westmere-toc-level-6 { padding-left: 84px; }
 
-.arcadia-toc-bullet {
+.westmere-toc-bullet {
 	font-size: 7px;
 	color: var(--text-faint);
 	flex-shrink: 0;
@@ -628,7 +628,7 @@
 	text-align: center;
 }
 
-.arcadia-toc-text {
+.westmere-toc-text {
 	font-size: 12px;
 	color: var(--text-normal);
 	white-space: nowrap;
@@ -636,11 +636,11 @@
 	text-overflow: ellipsis;
 }
 
-.arcadia-toc-level-1 .arcadia-toc-text { font-weight: 600; font-size: 13px; }
-.arcadia-toc-level-2 .arcadia-toc-text { font-weight: 500; }
+.westmere-toc-level-1 .westmere-toc-text { font-weight: 600; font-size: 13px; }
+.westmere-toc-level-2 .westmere-toc-text { font-weight: 500; }
 
 /* Empty state */
-.arcadia-toc-empty {
+.westmere-toc-empty {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -649,17 +649,17 @@
 	gap: 8px;
 }
 
-.arcadia-toc-empty-icon {
+.westmere-toc-empty-icon {
 	color: var(--text-faint);
 	opacity: 0.5;
 }
 
-.arcadia-toc-empty-icon svg {
+.westmere-toc-empty-icon svg {
 	width: 32px;
 	height: 32px;
 }
 
-.arcadia-toc-empty-text {
+.westmere-toc-empty-text {
 	font-size: 12px;
 	color: var(--text-faint);
 	text-align: center;
@@ -669,11 +669,11 @@
    TOOLBAR PIN BUTTON
    ============================================================================ */
 
-.arcadia-toolbar-pin.arcadia-toolbar-pin {
+.westmere-toolbar-pin.westmere-toolbar-pin {
 	padding: 6px 8px;
 }
 
-.arcadia-toolbar-pin.arcadia-btn-active.arcadia-btn-active {
+.westmere-toolbar-pin.westmere-btn-active.westmere-btn-active {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
@@ -682,7 +682,7 @@
    READING VIEW NOTICE
    ============================================================================ */
 
-.arcadia-reading-notice {
+.westmere-reading-notice {
 	display: flex;
 	align-items: center;
 	padding: 6px 16px;
@@ -695,14 +695,14 @@
    SYMBOLS DROPDOWN
    ============================================================================ */
 
-.arcadia-symbol-grid {
+.westmere-symbol-grid {
 	display: grid;
 	grid-template-columns: repeat(8, 1fr);
 	gap: 2px;
 	padding: 4px;
 }
 
-.arcadia-symbol-btn {
+.westmere-symbol-btn {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -717,7 +717,7 @@
 	transition: all 0.12s ease;
 }
 
-.arcadia-symbol-btn:hover {
+.westmere-symbol-btn:hover {
 	background: var(--background-modifier-hover);
 	transform: scale(1.2);
 }
@@ -727,42 +727,42 @@
    ============================================================================ */
 
 @media (max-width: 700px) {
-	.arcadia-ribbon-tabbar {
+	.westmere-ribbon-tabbar {
 		padding: 3px 4px 0;
 	}
 
-	.arcadia-ribbon-tab {
+	.westmere-ribbon-tab {
 		padding: 4px 8px;
 		font-size: 11px;
 	}
 
-	.arcadia-ribbon-tab-icon {
+	.westmere-ribbon-tab-icon {
 		display: none;
 	}
 
-	.arcadia-ribbon-content {
+	.westmere-ribbon-content {
 		padding: 4px;
 	}
 
-	.arcadia-btn {
+	.westmere-btn {
 		min-width: 26px;
 		height: 26px;
 	}
 
-	.arcadia-btn svg {
+	.westmere-btn svg {
 		width: 14px;
 		height: 14px;
 	}
 
-	.arcadia-group-label {
+	.westmere-group-label {
 		font-size: 9px;
 	}
 
-	.arcadia-group-separator {
+	.westmere-group-separator {
 		height: 36px;
 	}
 
-	.arcadia-color-grid {
+	.westmere-color-grid {
 		grid-template-columns: repeat(6, 1fr);
 	}
 }
@@ -772,7 +772,7 @@
    ============================================================================ */
 
 @media print {
-	body .arcadia-ribbon.arcadia-ribbon {
+	body .westmere-ribbon.westmere-ribbon {
 		display: none;
 	}
 }
@@ -781,36 +781,36 @@
    DARK THEME
    ============================================================================ */
 
-.theme-dark .arcadia-dropdown-menu {
+.theme-dark .westmere-dropdown-menu {
 	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
-.theme-dark .arcadia-color-swatch {
+.theme-dark .westmere-color-swatch {
 	border-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Template dropdown - scrollable list */
-.arcadia-template-menu {
+.westmere-template-menu {
 	max-height: 320px;
 	overflow-y: auto;
 	min-width: 240px;
 }
 
 /* Slide layout dropdown */
-.arcadia-layout-menu {
+.westmere-layout-menu {
 	min-width: 260px;
 	max-height: 380px;
 	overflow-y: auto;
 }
 
-.arcadia-layout-grid {
+.westmere-layout-grid {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: 4px;
 	padding: 4px;
 }
 
-.arcadia-layout-item {
+.westmere-layout-item {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -824,26 +824,26 @@
 	text-align: left;
 }
 
-.arcadia-layout-item:hover {
+.westmere-layout-item:hover {
 	background: var(--background-modifier-hover);
 	border-color: var(--interactive-accent);
 }
 
-.arcadia-layout-icon {
+.westmere-layout-icon {
 	flex-shrink: 0;
 	width: 16px;
 	height: 16px;
 	opacity: 0.7;
 }
 
-.arcadia-layout-name {
+.westmere-layout-name {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
 /* Button with label text */
-.arcadia-btn-label {
+.westmere-btn-label {
 	font-size: 11px;
 	margin-left: 2px;
 }
@@ -852,18 +852,18 @@
    SCRIPTURE HOVER POPUP
    ============================================================================ */
 
-.arcadia-scripture-ref {
+.westmere-scripture-ref {
 	text-decoration: underline dotted var(--interactive-accent);
 	text-underline-offset: 3px;
 	cursor: help;
 	border-radius: 2px;
 	transition: background 0.15s ease;
 }
-.arcadia-scripture-ref:hover {
+.westmere-scripture-ref:hover {
 	background: var(--background-modifier-hover);
 }
 
-.arcadia-scripture-popup {
+.westmere-scripture-popup {
 	position: fixed;
 	z-index: 99999;
 	max-width: 420px;
@@ -880,7 +880,7 @@
 	color: var(--text-normal);
 }
 
-.arcadia-popup-header {
+.westmere-popup-header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -890,13 +890,13 @@
 	border-radius: 10px 10px 0 0;
 }
 
-.arcadia-popup-ref {
+.westmere-popup-ref {
 	font-weight: 700;
 	font-size: 13px;
 	color: var(--text-normal);
 }
 
-.arcadia-popup-mode {
+.westmere-popup-mode {
 	font-size: 10px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -907,19 +907,19 @@
 	border-radius: 10px;
 }
 
-.arcadia-popup-content {
+.westmere-popup-content {
 	padding: 10px 14px;
 	font-size: 12.5px;
 	line-height: 1.65;
 }
 
-.arcadia-popup-content b {
+.westmere-popup-content b {
 	color: var(--interactive-accent);
 	font-weight: 700;
 	margin-right: 2px;
 }
 
-.arcadia-popup-source {
+.westmere-popup-source {
 	font-size: 10px;
 	font-weight: 600;
 	color: var(--text-muted);
@@ -930,31 +930,31 @@
 	border-bottom: 1px solid var(--background-modifier-border);
 }
 
-.theme-dark .arcadia-scripture-popup {
+.theme-dark .westmere-scripture-popup {
 	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
 /* Active toggle button */
-.arcadia-btn-active.arcadia-btn-active {
+.westmere-btn-active.westmere-btn-active {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
-.arcadia-btn-active svg {
+.westmere-btn-active svg {
 	color: var(--text-on-accent);
 }
 
 /* ===== TABLE SIZE PICKER ===== */
-.arcadia-table-picker {
+.westmere-table-picker {
 	padding: 10px;
 	min-width: 220px;
 }
-.arcadia-table-size-grid {
+.westmere-table-size-grid {
 	display: grid;
 	grid-template-columns: repeat(8, 24px);
 	grid-template-rows: repeat(8, 24px);
 	gap: 2px;
 }
-.arcadia-table-size-cell {
+.westmere-table-size-cell {
 	width: 24px;
 	height: 24px;
 	border: 1px solid var(--background-modifier-border);
@@ -962,12 +962,12 @@
 	cursor: pointer;
 	transition: background-color 0.05s;
 }
-.arcadia-table-size-cell:hover,
-.arcadia-table-size-cell-hover {
+.westmere-table-size-cell:hover,
+.westmere-table-size-cell-hover {
 	background: var(--interactive-accent);
 	border-color: var(--interactive-accent);
 }
-.arcadia-table-size-label {
+.westmere-table-size-label {
 	text-align: center;
 	font-size: 12px;
 	color: var(--text-muted);
@@ -975,13 +975,13 @@
 }
 
 /* ===== TABLE TEMPLATE DROPDOWN ===== */
-.arcadia-table-template-dropdown {
+.westmere-table-template-dropdown {
 	padding: 4px;
 	min-width: 260px;
 	max-height: 340px;
 	overflow-y: auto;
 }
-.arcadia-table-template-item {
+.westmere-table-template-item {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -990,10 +990,10 @@
 	cursor: pointer;
 	transition: background-color 0.1s;
 }
-.arcadia-table-template-item:hover {
+.westmere-table-template-item:hover {
 	background: var(--background-modifier-hover);
 }
-.arcadia-table-template-icon {
+.westmere-table-template-icon {
 	flex-shrink: 0;
 	display: flex;
 	align-items: center;
@@ -1003,21 +1003,21 @@
 	border-radius: 4px;
 	background: var(--background-modifier-border);
 }
-.arcadia-table-template-icon svg {
+.westmere-table-template-icon svg {
 	width: 16px;
 	height: 16px;
 	color: var(--text-muted);
 }
-.arcadia-table-template-info {
+.westmere-table-template-info {
 	flex: 1;
 	min-width: 0;
 }
-.arcadia-table-template-name {
+.westmere-table-template-name {
 	font-size: 13px;
 	font-weight: 500;
 	color: var(--text-normal);
 }
-.arcadia-table-template-desc {
+.westmere-table-template-desc {
 	font-size: 11px;
 	color: var(--text-muted);
 	white-space: nowrap;
@@ -1029,7 +1029,7 @@
    GENERIC DROPDOWN ITEMS
    ============================================================================ */
 
-.arcadia-dropdown-item {
+.westmere-dropdown-item {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -1045,23 +1045,23 @@
 	transition: background 0.1s ease;
 }
 
-.arcadia-dropdown-item:hover {
+.westmere-dropdown-item:hover {
 	background: var(--background-modifier-hover);
 }
 
-.arcadia-dropdown-item svg {
+.westmere-dropdown-item svg {
 	width: 14px;
 	height: 14px;
 	color: var(--text-muted);
 	flex-shrink: 0;
 }
 
-.arcadia-dropdown-item-active {
+.westmere-dropdown-item-active {
 	background: var(--background-modifier-hover);
 	font-weight: 600;
 }
 
-.arcadia-dropdown-item-hint {
+.westmere-dropdown-item-hint {
 	margin-left: auto;
 	padding-left: 12px;
 	font-size: 11px;
@@ -1072,18 +1072,18 @@
 	max-width: 220px;
 }
 
-.arcadia-dropdown-divider {
+.westmere-dropdown-divider {
 	border-top: 1px solid var(--background-modifier-border);
 	margin: 6px 0;
 }
 
-.arcadia-dropdown-subtitle {
+.westmere-dropdown-subtitle {
 	font-size: 11px;
 	color: var(--text-muted);
 	padding: 0 10px 4px;
 }
 
-.arcadia-dropdown-section-label {
+.westmere-dropdown-section-label {
 	font-size: 10px;
 	font-weight: 600;
 	text-transform: uppercase;
@@ -1092,14 +1092,14 @@
 	padding: 4px 10px;
 }
 
-.arcadia-dropdown-empty {
+.westmere-dropdown-empty {
 	padding: 12px 10px;
 	font-size: 12px;
 	color: var(--text-faint);
 	text-align: center;
 }
 
-.arcadia-recent-files-dropdown {
+.westmere-recent-files-dropdown {
 	max-height: 340px;
 	overflow-y: auto;
 	min-width: 240px;
@@ -1109,11 +1109,11 @@
    PREMIUM LOCK STATES
    ============================================================================ */
 
-.arcadia-btn-locked {
+.westmere-btn-locked {
 	opacity: 0.6;
 }
 
-.arcadia-btn-locked::after {
+.westmere-btn-locked::after {
 	content: '\1F512';
 	position: absolute;
 	top: 0;
@@ -1123,19 +1123,19 @@
 	pointer-events: none;
 }
 
-.arcadia-ribbon-tab-lock {
+.westmere-ribbon-tab-lock {
 	display: flex;
 	align-items: center;
 	margin-left: 2px;
 	opacity: 0.6;
 }
 
-.arcadia-ribbon-tab-lock svg {
+.westmere-ribbon-tab-lock svg {
 	width: 10px;
 	height: 10px;
 }
 
-.arcadia-premium-panel {
+.westmere-premium-panel {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -1144,18 +1144,18 @@
 	color: var(--text-muted);
 }
 
-.arcadia-premium-panel-icon {
+.westmere-premium-panel-icon {
 	display: flex;
 	align-items: center;
 	color: var(--text-faint);
 }
 
-.arcadia-premium-panel-icon svg {
+.westmere-premium-panel-icon svg {
 	width: 16px;
 	height: 16px;
 }
 
-.arcadia-premium-panel-btn {
+.westmere-premium-panel-btn {
 	padding: 0 10px;
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
@@ -1163,7 +1163,7 @@
 	white-space: nowrap;
 }
 
-.arcadia-premium-panel-btn:hover {
+.westmere-premium-panel-btn:hover {
 	background: var(--interactive-accent-hover);
 	color: var(--text-on-accent);
 }
@@ -1172,24 +1172,24 @@
    UTILITY CLASSES (replacing inline styles for lint compliance)
    ============================================================================ */
 
-.arcadia-color-bar {
-	background-color: var(--arcadia-color-bar-bg, #ccc);
+.westmere-color-bar {
+	background-color: var(--westmere-color-bar-bg, #ccc);
 }
 
-.arcadia-color-swatch {
-	background-color: var(--arcadia-swatch-bg, transparent);
+.westmere-color-swatch {
+	background-color: var(--westmere-swatch-bg, transparent);
 }
 
-.arcadia-color-swatch-transparent {
+.westmere-color-swatch-transparent {
 	background-color: #fff;
 	color: #999;
 }
 
-.arcadia-api-key-input {
+.westmere-api-key-input {
 	width: 300px;
 }
 
-.arcadia-filter-input {
+.westmere-filter-input {
 	width: 100%;
 	margin-bottom: 12px;
 }

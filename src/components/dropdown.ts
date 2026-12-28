@@ -1,5 +1,5 @@
 import { setIcon } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 
 export interface DropdownTriggerOptions {
 	icon: string;
@@ -9,19 +9,19 @@ export interface DropdownTriggerOptions {
 }
 
 export function createDropdownTrigger(options: DropdownTriggerOptions): HTMLElement {
-	const wrapper = createDiv({ cls: 'arcadia-dropdown-wrapper' });
+	const wrapper = createDiv({ cls: 'westmere-dropdown-wrapper' });
 
-	const btnEl = wrapper.createEl('button', { cls: 'arcadia-btn' });
+	const btnEl = wrapper.createEl('button', { cls: 'westmere-btn' });
 	btnEl.setAttribute('title', options.tooltip);
 
 	const iconSpan = btnEl.createSpan();
 	setIcon(iconSpan, options.icon);
 
 	if (options.label) {
-		btnEl.createSpan({ cls: 'arcadia-btn-label', text: options.label });
+		btnEl.createSpan({ cls: 'westmere-btn-label', text: options.label });
 	}
 
-	const arrow = btnEl.createSpan({ cls: 'arcadia-dropdown-arrow' });
+	const arrow = btnEl.createSpan({ cls: 'westmere-dropdown-arrow' });
 	setIcon(arrow, 'chevron-down');
 
 	btnEl.addEventListener('click', (e) => {
@@ -33,7 +33,7 @@ export function createDropdownTrigger(options: DropdownTriggerOptions): HTMLElem
 	return wrapper;
 }
 
-export function positionDropdown(plugin: ArcadiaPluginInterface, dropdown: HTMLElement, anchor: HTMLElement): void {
+export function positionDropdown(plugin: WestmerePluginInterface, dropdown: HTMLElement, anchor: HTMLElement): void {
 	activeDocument.body.appendChild(dropdown);
 	plugin.activeDropdown = dropdown;
 
@@ -52,7 +52,7 @@ export function positionDropdown(plugin: ArcadiaPluginInterface, dropdown: HTMLE
 	});
 }
 
-export function closeDropdowns(plugin: ArcadiaPluginInterface): void {
+export function closeDropdowns(plugin: WestmerePluginInterface): void {
 	if (plugin.activeDropdown) {
 		plugin.activeDropdown.remove();
 		plugin.activeDropdown = null;

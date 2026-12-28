@@ -1,5 +1,5 @@
 import { Editor, Notice, Modal, App, Setting } from 'obsidian';
-import type { TableContext, ArcadiaPluginInterface } from '../types';
+import type { TableContext, WestmerePluginInterface } from '../types';
 
 // ============================================================================
 // TABLE CONTEXT
@@ -273,7 +273,7 @@ class FilterTableModal extends Modal {
 			type: 'text',
 			placeholder: 'Enter filter keyword...',
 		});
-		inputEl.addClass('arcadia-filter-input');
+		inputEl.addClass('westmere-filter-input');
 		inputEl.addEventListener('input', () => {
 			this.result = inputEl.value;
 		});
@@ -301,7 +301,7 @@ class FilterTableModal extends Modal {
 	}
 }
 
-export function filterTableRows(plugin: ArcadiaPluginInterface, editor: Editor): void {
+export function filterTableRows(plugin: WestmerePluginInterface, editor: Editor): void {
 	const tc = getTableContext(editor);
 	if (!tc || tc.separatorRow === -1) { new Notice('Place cursor inside a table'); return; }
 
@@ -328,7 +328,7 @@ export function filterTableRows(plugin: ArcadiaPluginInterface, editor: Editor):
 	}).open();
 }
 
-export function clearTableFilter(plugin: ArcadiaPluginInterface, editor: Editor): void {
+export function clearTableFilter(plugin: WestmerePluginInterface, editor: Editor): void {
 	if (!plugin._filteredTableBackup) { new Notice('No active filter to clear'); return; }
 	const { start, original, path } = plugin._filteredTableBackup;
 	// Only restore into the table that was filtered, never over a different table or note

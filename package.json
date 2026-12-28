@@ -1,5 +1,5 @@
 {
-  "name": "arcadia-toolbar",
+  "name": "westmere-toolbar",
   "version": "3.0.11",
   "description": "Word-processor-style tabbed ribbon toolbar plugin",
   "main": "main.js",

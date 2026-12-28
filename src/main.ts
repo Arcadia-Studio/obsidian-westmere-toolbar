@@ -1,8 +1,8 @@
 import { Debouncer, MarkdownView, Notice, Plugin, debounce } from 'obsidian';
-import type { ArcadiaToolbarSettings, ArcadiaPluginInterface, EditorContext } from './types';
+import type { WestmereToolbarSettings, WestmerePluginInterface, EditorContext } from './types';
 import { VIEW_TYPE_TOC, DEFAULT_SETTINGS, AI_PROVIDERS } from './types';
-import { ArcadiaTOCView } from './sidebar/toc-view';
-import { ArcadiaToolbarSettingTab } from './settings';
+import { WestmereTOCView } from './sidebar/toc-view';
+import { WestmereToolbarSettingTab } from './settings';
 import { updateToolbar, removeToolbar } from './ribbon/ribbon';
 import { closeDropdowns, positionDropdown } from './components/dropdown';
 import { setupScriptureHover, showScripturePopup } from './features/scripture-hover';
@@ -12,10 +12,10 @@ import { isPluginEnabled, executeCommand, openInNewLeaf, getActiveEditor, getAct
 import { validateLicense, isCacheValid, hasActiveLicense } from './license';
 
 /** Shape of the persisted data.json, including the legacy showDrawTab field. */
-type StoredToolbarData = Partial<ArcadiaToolbarSettings> & { showDrawTab?: boolean };
+type StoredToolbarData = Partial<WestmereToolbarSettings> & { showDrawTab?: boolean };
 
-export default class ArcadiaToolbarPlugin extends Plugin implements ArcadiaPluginInterface {
-	settings!: ArcadiaToolbarSettings;
+export default class WestmereToolbarPlugin extends Plugin implements WestmerePluginInterface {
+	settings!: WestmereToolbarSettings;
 	toolbarEl: HTMLElement | null = null;
 	activeDropdown: HTMLElement | null = null;
 	scripturePopupEl: HTMLElement | null = null;
@@ -28,7 +28,7 @@ export default class ArcadiaToolbarPlugin extends Plugin implements ArcadiaPlugi
 		await this.loadSettings();
 
 		// Register TOC view
-		this.registerView(VIEW_TYPE_TOC, (leaf) => new ArcadiaTOCView(leaf, this));
+		this.registerView(VIEW_TYPE_TOC, (leaf) => new WestmereTOCView(leaf, this));
 
 		// Scripture hover system
 		setupScriptureHover(
@@ -42,7 +42,7 @@ export default class ArcadiaToolbarPlugin extends Plugin implements ArcadiaPlugi
 		this.registerDomEvent(activeDocument, 'click', (e: MouseEvent) => {
 			if (this.activeDropdown) {
 				const target = e.target as HTMLElement;
-				if (!target.closest('.arcadia-dropdown-wrapper')) {
+				if (!target.closest('.westmere-dropdown-wrapper')) {
 					this.closeDropdowns();
 				}
 			}
@@ -60,7 +60,7 @@ export default class ArcadiaToolbarPlugin extends Plugin implements ArcadiaPlugi
 		this.addRibbonIcon('list-tree', 'Toggle table of contents', () => { void this.toggleTOC(); });
 
 		// Settings tab
-		this.addSettingTab(new ArcadiaToolbarSettingTab(this.app, this));
+		this.addSettingTab(new WestmereToolbarSettingTab(this.app, this));
 
 		// Initial render
 		this.app.workspace.onLayoutReady(() => {
@@ -137,7 +137,7 @@ export default class ArcadiaToolbarPlugin extends Plugin implements ArcadiaPlugi
 			this.settings.isPro = false;
 			await this.saveSettings();
 			if (hadPremium) {
-				new Notice('Arcadia Toolbar: your license key is no longer valid. Premium features are disabled. Check your key in settings.');
+				new Notice('Westmere Toolbar: your license key is no longer valid. Premium features are disabled. Check your key in settings.');
 			}
 		}
 		// 'offline': keep the cached status untouched; the grace period applies.
@@ -169,7 +169,7 @@ export default class ArcadiaToolbarPlugin extends Plugin implements ArcadiaPlugi
 	}
 
 	// ========================================================================
-	// DELEGATED METHODS (implementing ArcadiaPluginInterface)
+	// DELEGATED METHODS (implementing WestmerePluginInterface)
 	// ========================================================================
 
 	updateToolbar(): void {

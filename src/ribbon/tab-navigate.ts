@@ -1,11 +1,11 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
 import { createDropdownTrigger, positionDropdown, closeDropdowns } from '../components/dropdown';
 import { getRecentFiles } from '../utils/dom';
 import { TFile, setIcon } from 'obsidian';
 
-export function buildNavigateTab(plugin: ArcadiaPluginInterface, container: HTMLElement, _ctx: EditorContext | null): void {
+export function buildNavigateTab(plugin: WestmerePluginInterface, container: HTMLElement, _ctx: EditorContext | null): void {
 	// ---- Search group ----
 	const searchBtns: HTMLElement[] = [
 		createButton(plugin, {
@@ -123,21 +123,21 @@ export function buildNavigateTab(plugin: ArcadiaPluginInterface, container: HTML
 	addGroup(container, 'Sidebar', sidebarBtns);
 }
 
-function openRecentFilesDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement): void {
+function openRecentFilesDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu arcadia-recent-files-dropdown' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu westmere-recent-files-dropdown' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Recent files' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Recent files' });
 
 	const recentFiles = getRecentFiles(plugin);
 	const filesToShow = recentFiles.slice(0, 15);
 
 	if (filesToShow.length === 0) {
-		dropdown.createDiv({ cls: 'arcadia-dropdown-empty', text: 'No recent files' });
+		dropdown.createDiv({ cls: 'westmere-dropdown-empty', text: 'No recent files' });
 	} else {
 		for (const filePath of filesToShow) {
-			const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+			const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 			const iconSpan = item.createSpan();
 			setIcon(iconSpan, 'file-text');

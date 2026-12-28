@@ -1,4 +1,4 @@
-// Lemon Squeezy license validation for Arcadia Toolbar
+// Lemon Squeezy license validation for Westmere Toolbar
 // Validates license keys against the Lemon Squeezy public API
 
 import { requestUrl } from 'obsidian';

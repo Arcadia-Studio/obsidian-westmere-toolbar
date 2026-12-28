@@ -381,7 +381,7 @@ var init_table_operations = __esm({
           type: "text",
           placeholder: "Enter filter keyword..."
         });
-        inputEl.addClass("arcadia-filter-input");
+        inputEl.addClass("westmere-filter-input");
         inputEl.addEventListener("input", () => {
           this.result = inputEl.value;
         });
@@ -411,13 +411,13 @@ var init_table_operations = __esm({
 // src/main.ts
 var main_exports = {};
 __export(main_exports, {
-  default: () => ArcadiaToolbarPlugin
+  default: () => WestmereToolbarPlugin
 });
 module.exports = __toCommonJS(main_exports);
 var import_obsidian23 = require("obsidian");
 
 // src/types.ts
-var VIEW_TYPE_TOC = "arcadia-toc-view";
+var VIEW_TYPE_TOC = "westmere-toc-view";
 var FONT_COLORS = [
   "#000000",
   "#434343",
@@ -833,7 +833,7 @@ var DEFAULT_SETTINGS = {
 
 // src/sidebar/toc-view.ts
 var import_obsidian = require("obsidian");
-var ArcadiaTOCView = class extends import_obsidian.ItemView {
+var WestmereTOCView = class extends import_obsidian.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -850,7 +850,7 @@ var ArcadiaTOCView = class extends import_obsidian.ItemView {
   }
   async onOpen() {
     await super.onOpen();
-    this.containerEl.addClass("arcadia-toc-container");
+    this.containerEl.addClass("westmere-toc-container");
     this.renderTOC();
     this.registerEvent(
       this.app.workspace.on("active-leaf-change", () => this.debouncedRender())
@@ -878,40 +878,40 @@ var ArcadiaTOCView = class extends import_obsidian.ItemView {
     content.empty();
     const activeView = this.getTargetView();
     if (!activeView || !activeView.file) {
-      const empty = content.createDiv({ cls: "arcadia-toc-empty" });
-      const iconContainer = empty.createDiv({ cls: "arcadia-toc-empty-icon" });
+      const empty = content.createDiv({ cls: "westmere-toc-empty" });
+      const iconContainer = empty.createDiv({ cls: "westmere-toc-empty-icon" });
       (0, import_obsidian.setIcon)(iconContainer, "file-text");
-      empty.createDiv({ text: "Open a document to see its outline", cls: "arcadia-toc-empty-text" });
+      empty.createDiv({ text: "Open a document to see its outline", cls: "westmere-toc-empty-text" });
       return;
     }
-    const header = content.createDiv({ cls: "arcadia-toc-header" });
-    const titleRow = header.createDiv({ cls: "arcadia-toc-title-row" });
-    const iconEl = titleRow.createSpan({ cls: "arcadia-toc-header-icon" });
+    const header = content.createDiv({ cls: "westmere-toc-header" });
+    const titleRow = header.createDiv({ cls: "westmere-toc-title-row" });
+    const iconEl = titleRow.createSpan({ cls: "westmere-toc-header-icon" });
     (0, import_obsidian.setIcon)(iconEl, "list-tree");
-    titleRow.createSpan({ text: "Contents", cls: "arcadia-toc-title" });
+    titleRow.createSpan({ text: "Contents", cls: "westmere-toc-title" });
     header.createDiv({
       text: activeView.file.basename,
-      cls: "arcadia-toc-filename"
+      cls: "westmere-toc-filename"
     });
     const cache = this.app.metadataCache.getFileCache(activeView.file);
     if (!(cache == null ? void 0 : cache.headings) || cache.headings.length === 0) {
-      const empty = content.createDiv({ cls: "arcadia-toc-empty" });
-      empty.createDiv({ text: "No headings in this document", cls: "arcadia-toc-empty-text" });
+      const empty = content.createDiv({ cls: "westmere-toc-empty" });
+      empty.createDiv({ text: "No headings in this document", cls: "westmere-toc-empty-text" });
       return;
     }
     const editor = activeView.editor;
     const cursorLine = editor.getCursor().line;
-    const list = content.createDiv({ cls: "arcadia-toc-list" });
+    const list = content.createDiv({ cls: "westmere-toc-list" });
     for (let i = 0; i < cache.headings.length; i++) {
       const heading = cache.headings[i];
       const nextLine = i + 1 < cache.headings.length ? cache.headings[i + 1].position.start.line : Infinity;
       const isActive = cursorLine >= heading.position.start.line && cursorLine < nextLine;
       const item = list.createDiv({
-        cls: `arcadia-toc-item arcadia-toc-level-${heading.level}${isActive ? " arcadia-toc-active" : ""}`
+        cls: `westmere-toc-item westmere-toc-level-${heading.level}${isActive ? " westmere-toc-active" : ""}`
       });
-      const bullet = item.createSpan({ cls: "arcadia-toc-bullet" });
+      const bullet = item.createSpan({ cls: "westmere-toc-bullet" });
       bullet.textContent = heading.level <= 2 ? "\u25CF" : "\u25CB";
-      item.createSpan({ text: heading.heading, cls: "arcadia-toc-text" });
+      item.createSpan({ text: heading.heading, cls: "westmere-toc-text" });
       item.addEventListener("click", () => {
         const line = heading.position.start.line;
         this.app.workspace.setActiveLeaf(activeView.leaf, { focus: true });
@@ -995,7 +995,7 @@ function hasActiveLicense(status) {
 }
 
 // src/settings.ts
-var ArcadiaToolbarSettingTab = class extends import_obsidian3.PluginSettingTab {
+var WestmereToolbarSettingTab = class extends import_obsidian3.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -1129,7 +1129,7 @@ var ArcadiaToolbarSettingTab = class extends import_obsidian3.PluginSettingTab {
     });
     new import_obsidian3.Setting(containerEl).setName("API key").setDesc("Your API key (stored locally in this vault's data.json)").addText((t) => {
       t.inputEl.type = "password";
-      t.inputEl.addClass("arcadia-api-key-input");
+      t.inputEl.addClass("westmere-api-key-input");
       t.setPlaceholder("sk-...").setValue(this.plugin.settings.aiApiKey).onChange(async (v) => {
         this.plugin.settings.aiApiKey = v;
         await this.plugin.saveSettings();
@@ -1355,7 +1355,7 @@ async function createUnresolvedPages(plugin) {
         created++;
       } catch (err) {
         failed++;
-        console.error(`Arcadia Toolbar: could not create "${filePath}"`, err);
+        console.error(`Westmere Toolbar: could not create "${filePath}"`, err);
       }
     }
   }
@@ -1389,7 +1389,7 @@ var PremiumModal = class extends import_obsidian5.Modal {
     const { contentEl } = this;
     new import_obsidian5.Setting(contentEl).setName("Premium feature").setHeading();
     contentEl.createEl("p", {
-      text: `"${this.featureName}" is part of Arcadia Toolbar premium.`
+      text: `"${this.featureName}" is part of Westmere Toolbar premium.`
     });
     contentEl.createEl("p", {
       text: "Purchase a license to unlock all premium features, or enter your existing license key below.",
@@ -1468,18 +1468,18 @@ function createButton(plugin, options) {
       disabledReason = " (requires AI API key, configure in settings)";
   }
   const locked = requiresPremium === true && !plugin.isPremium;
-  const el = createEl("button", { cls: "arcadia-btn" });
+  const el = createEl("button", { cls: "westmere-btn" });
   if (!enabled && !locked) {
-    el.classList.add("arcadia-btn-disabled");
+    el.classList.add("westmere-btn-disabled");
   }
   if (locked) {
-    el.classList.add("arcadia-btn-locked");
+    el.classList.add("westmere-btn-locked");
   }
   if (requiresAI && enabled && !locked) {
-    el.classList.add("arcadia-ai-btn");
+    el.classList.add("westmere-ai-btn");
   }
   if (active) {
-    el.classList.add("arcadia-btn-active");
+    el.classList.add("westmere-btn-active");
   }
   el.setAttribute("aria-label", tooltip);
   if (locked) {
@@ -1489,7 +1489,7 @@ function createButton(plugin, options) {
   }
   (0, import_obsidian6.setIcon)(el, icon);
   if (label) {
-    el.createSpan({ cls: "arcadia-btn-label", text: label });
+    el.createSpan({ cls: "westmere-btn-label", text: label });
   }
   if (locked) {
     el.addEventListener("click", (e) => {
@@ -1511,28 +1511,28 @@ function createButton(plugin, options) {
 
 // src/components/group.ts
 function addGroup(container, label, buttons) {
-  const group = container.createDiv({ cls: "arcadia-group" });
-  const buttonsRow = group.createDiv({ cls: "arcadia-group-buttons" });
+  const group = container.createDiv({ cls: "westmere-group" });
+  const buttonsRow = group.createDiv({ cls: "westmere-group-buttons" });
   for (const btn of buttons) {
     buttonsRow.appendChild(btn);
   }
-  group.createDiv({ cls: "arcadia-group-label", text: label });
-  container.createDiv({ cls: "arcadia-group-separator" });
+  group.createDiv({ cls: "westmere-group-label", text: label });
+  container.createDiv({ cls: "westmere-group-separator" });
   return group;
 }
 
 // src/components/dropdown.ts
 var import_obsidian7 = require("obsidian");
 function createDropdownTrigger(options) {
-  const wrapper = createDiv({ cls: "arcadia-dropdown-wrapper" });
-  const btnEl = wrapper.createEl("button", { cls: "arcadia-btn" });
+  const wrapper = createDiv({ cls: "westmere-dropdown-wrapper" });
+  const btnEl = wrapper.createEl("button", { cls: "westmere-btn" });
   btnEl.setAttribute("title", options.tooltip);
   const iconSpan = btnEl.createSpan();
   (0, import_obsidian7.setIcon)(iconSpan, options.icon);
   if (options.label) {
-    btnEl.createSpan({ cls: "arcadia-btn-label", text: options.label });
+    btnEl.createSpan({ cls: "westmere-btn-label", text: options.label });
   }
-  const arrow = btnEl.createSpan({ cls: "arcadia-dropdown-arrow" });
+  const arrow = btnEl.createSpan({ cls: "westmere-dropdown-arrow" });
   (0, import_obsidian7.setIcon)(arrow, "chevron-down");
   btnEl.addEventListener("click", (e) => {
     e.preventDefault();
@@ -2020,38 +2020,38 @@ function generateBibliography(editor) {
 var import_obsidian9 = require("obsidian");
 function addColorButton(plugin, group, type, iconName, tooltip, currentColor, ctx) {
   var _a;
-  const wrapper = createDiv({ cls: "arcadia-dropdown-wrapper" });
-  const btnEl = wrapper.createEl("button", { cls: "arcadia-btn arcadia-color-btn" });
+  const wrapper = createDiv({ cls: "westmere-dropdown-wrapper" });
+  const btnEl = wrapper.createEl("button", { cls: "westmere-btn westmere-color-btn" });
   btnEl.setAttribute("title", tooltip);
-  const iconSpan = btnEl.createSpan({ cls: "arcadia-color-icon" });
+  const iconSpan = btnEl.createSpan({ cls: "westmere-color-icon" });
   (0, import_obsidian9.setIcon)(iconSpan, iconName);
-  const bar = btnEl.createSpan({ cls: "arcadia-color-bar" });
-  bar.style.setProperty("--arcadia-color-bar-bg", currentColor === "transparent" ? "#ccc" : currentColor);
-  const arrow = btnEl.createSpan({ cls: "arcadia-dropdown-arrow" });
+  const bar = btnEl.createSpan({ cls: "westmere-color-bar" });
+  bar.style.setProperty("--westmere-color-bar-bg", currentColor === "transparent" ? "#ccc" : currentColor);
+  const arrow = btnEl.createSpan({ cls: "westmere-dropdown-arrow" });
   (0, import_obsidian9.setIcon)(arrow, "chevron-down");
   btnEl.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
     openColorDropdown(plugin, wrapper, type, ctx);
   });
-  ((_a = group.querySelector(".arcadia-group-buttons")) != null ? _a : group).appendChild(wrapper);
+  ((_a = group.querySelector(".westmere-group-buttons")) != null ? _a : group).appendChild(wrapper);
 }
 function openColorDropdown(plugin, wrapper, type, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
   dropdown.createDiv({
-    cls: "arcadia-dropdown-title",
+    cls: "westmere-dropdown-title",
     text: type === "font-color" ? "Font color" : "Background color"
   });
   const colors = type === "font-color" ? FONT_COLORS : BACKGROUND_COLORS;
-  const grid = dropdown.createDiv({ cls: "arcadia-color-grid" });
+  const grid = dropdown.createDiv({ cls: "westmere-color-grid" });
   for (const color of colors) {
-    const swatch = grid.createEl("button", { cls: "arcadia-color-swatch" });
+    const swatch = grid.createEl("button", { cls: "westmere-color-swatch" });
     if (color === "transparent") {
       swatch.textContent = "\u2715";
-      swatch.addClass("arcadia-color-swatch-transparent");
+      swatch.addClass("westmere-color-swatch-transparent");
     } else {
-      swatch.style.setProperty("--arcadia-swatch-bg", color);
+      swatch.style.setProperty("--westmere-swatch-bg", color);
     }
     swatch.setAttribute("title", color);
     swatch.addEventListener("click", (e) => {
@@ -2201,8 +2201,8 @@ function buildHomeTab(plugin, container, ctx) {
 }
 function openHeadingDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Heading style" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Heading style" });
   const levels = [
     { level: 1, label: "Heading 1" },
     { level: 2, label: "Heading 2" },
@@ -2212,7 +2212,7 @@ function openHeadingDropdown(plugin, anchor, ctx) {
     { level: 6, label: "Heading 6" }
   ];
   for (const { level, label } of levels) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian10.setIcon)(iconSpan, "heading");
     item.createSpan({ text: label });
@@ -2224,8 +2224,8 @@ function openHeadingDropdown(plugin, anchor, ctx) {
       closeDropdowns(plugin);
     });
   }
-  dropdown.createDiv({ cls: "arcadia-dropdown-divider" });
-  const removeItem = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+  dropdown.createDiv({ cls: "westmere-dropdown-divider" });
+  const removeItem = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
   const removeIcon = removeItem.createSpan();
   (0, import_obsidian10.setIcon)(removeIcon, "x");
   removeItem.createSpan({ text: "Remove heading" });
@@ -2240,8 +2240,8 @@ function openHeadingDropdown(plugin, anchor, ctx) {
 }
 function openAlignmentDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Text alignment" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Text alignment" });
   const alignments = [
     { icon: "align-left", label: "Align left", value: "left" },
     { icon: "align-center", label: "Align center", value: "center" },
@@ -2249,7 +2249,7 @@ function openAlignmentDropdown(plugin, anchor, ctx) {
     { icon: "align-justify", label: "Justify", value: "justify" }
   ];
   for (const { icon, label, value } of alignments) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian10.setIcon)(iconSpan, icon);
     item.createSpan({ text: label });
@@ -2398,11 +2398,11 @@ function buildInsertTab(plugin, container, ctx) {
 }
 function openSymbolsDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu arcadia-symbols-dropdown" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Insert symbol" });
-  const grid = dropdown.createDiv({ cls: "arcadia-symbol-grid" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu westmere-symbols-dropdown" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Insert symbol" });
+  const grid = dropdown.createDiv({ cls: "westmere-symbol-grid" });
   for (const sym of COMMON_SYMBOLS) {
-    const btn = grid.createEl("button", { cls: "arcadia-symbol-btn" });
+    const btn = grid.createEl("button", { cls: "westmere-symbol-btn" });
     btn.setAttribute("title", sym.name);
     btn.createSpan({ text: sym.char });
     btn.addEventListener("click", (e) => {
@@ -2424,7 +2424,7 @@ async function callAI(plugin, prompt) {
   var _a, _b, _c, _d, _e, _f, _g;
   const provider = AI_PROVIDERS[plugin.settings.aiProvider];
   if (!provider || !plugin.settings.aiApiKey) {
-    throw new Error("AI not configured. Set your API key in Arcadia Toolbar settings.");
+    throw new Error("AI not configured. Set your API key in Westmere Toolbar settings.");
   }
   const model = plugin.settings.aiModel || provider.models[0];
   if (provider.format === "openai") {
@@ -2767,9 +2767,9 @@ function buildReferencesTab(plugin, container, ctx) {
 }
 function openCitationDropdown(plugin, anchor, ctx, mode) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
   dropdown.createDiv({
-    cls: "arcadia-dropdown-title",
+    cls: "westmere-dropdown-title",
     text: mode === "footnote" ? "Footnote citation style" : "Inline citation style"
   });
   for (const [key, style] of Object.entries(CITATION_STYLES)) {
@@ -2777,11 +2777,11 @@ function openCitationDropdown(plugin, anchor, ctx, mode) {
       continue;
     if (mode === "inline" && style.type !== "inline")
       continue;
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian13.setIcon)(iconSpan, "book-open");
     item.createSpan({ text: style.name });
-    item.createSpan({ cls: "arcadia-dropdown-item-hint", text: style.template });
+    item.createSpan({ cls: "westmere-dropdown-item-hint", text: style.template });
     item.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -2799,12 +2799,12 @@ function openCitationDropdown(plugin, anchor, ctx, mode) {
 }
 function openAIConvertDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Convert citations to..." });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Convert citations to..." });
   for (const [key, style] of Object.entries(CITATION_STYLES)) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     if (!plugin.isAIConfigured()) {
-      item.classList.add("arcadia-btn-disabled");
+      item.classList.add("westmere-btn-disabled");
     }
     const iconSpan = item.createSpan();
     (0, import_obsidian13.setIcon)(iconSpan, "sparkles");
@@ -3019,7 +3019,7 @@ function buildViewTab(plugin, container, _ctx) {
       action: () => showDocStats(plugin)
     })
   ];
-  const wordCountBtn = createEl("button", { cls: "arcadia-btn arcadia-word-count" });
+  const wordCountBtn = createEl("button", { cls: "westmere-btn westmere-word-count" });
   wordCountBtn.setAttribute("title", "Word count");
   wordCountBtn.addEventListener("click", (e) => {
     e.preventDefault();
@@ -3030,9 +3030,9 @@ function buildViewTab(plugin, container, _ctx) {
   if (activeCtx) {
     const text = activeCtx.editor.getValue();
     const wordCount = text.trim().split(/\s+/).filter((w) => w.length > 0).length;
-    wordCountBtn.createSpan({ cls: "arcadia-btn-label", text: `${wordCount.toLocaleString()} words` });
+    wordCountBtn.createSpan({ cls: "westmere-btn-label", text: `${wordCount.toLocaleString()} words` });
   } else {
-    wordCountBtn.createSpan({ cls: "arcadia-btn-label", text: "-- words" });
+    wordCountBtn.createSpan({ cls: "westmere-btn-label", text: "-- words" });
   }
   infoBtns.push(wordCountBtn);
   addGroup(container, "Info", infoBtns);
@@ -3146,15 +3146,15 @@ function buildNavigateTab(plugin, container, _ctx) {
 }
 function openRecentFilesDropdown(plugin, anchor) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu arcadia-recent-files-dropdown" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Recent files" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu westmere-recent-files-dropdown" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Recent files" });
   const recentFiles = getRecentFiles(plugin);
   const filesToShow = recentFiles.slice(0, 15);
   if (filesToShow.length === 0) {
-    dropdown.createDiv({ cls: "arcadia-dropdown-empty", text: "No recent files" });
+    dropdown.createDiv({ cls: "westmere-dropdown-empty", text: "No recent files" });
   } else {
     for (const filePath of filesToShow) {
-      const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+      const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
       const iconSpan = item.createSpan();
       (0, import_obsidian14.setIcon)(iconSpan, "file-text");
       const parts = filePath.split("/");
@@ -3405,14 +3405,14 @@ function buildCanvasTab(plugin, container, _ctx) {
 }
 function openCanvasTemplatesDropdown(plugin, anchor) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Canvas templates" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Canvas templates" });
   for (const tmpl of CANVAS_TEMPLATES) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian15.setIcon)(iconSpan, tmpl.icon);
     item.createSpan({ text: tmpl.name });
-    item.createSpan({ cls: "arcadia-dropdown-item-hint", text: tmpl.desc });
+    item.createSpan({ cls: "westmere-dropdown-item-hint", text: tmpl.desc });
     item.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -3634,9 +3634,9 @@ function buildDataTab(plugin, container, ctx) {
 }
 function openTableSizeDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu arcadia-table-picker" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Table size" });
-  const grid = dropdown.createDiv({ cls: "arcadia-table-size-grid" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu westmere-table-picker" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Table size" });
+  const grid = dropdown.createDiv({ cls: "westmere-table-size-grid" });
   const MAX_COLS = 8;
   const MAX_ROWS = 8;
   let hoveredRow = 0;
@@ -3645,7 +3645,7 @@ function openTableSizeDropdown(plugin, anchor, ctx) {
   for (let r = 0; r < MAX_ROWS; r++) {
     cells[r] = [];
     for (let c = 0; c < MAX_COLS; c++) {
-      const cell = grid.createDiv({ cls: "arcadia-table-size-cell" });
+      const cell = grid.createDiv({ cls: "westmere-table-size-cell" });
       cell.dataset.row = String(r + 1);
       cell.dataset.col = String(c + 1);
       cell.addEventListener("mouseover", () => {
@@ -3667,14 +3667,14 @@ function openTableSizeDropdown(plugin, anchor, ctx) {
     for (let r = 0; r < MAX_ROWS; r++) {
       for (let c = 0; c < MAX_COLS; c++) {
         if (r < hoveredRow && c < hoveredCol) {
-          cells[r][c].classList.add("arcadia-table-size-cell-hover");
+          cells[r][c].classList.add("westmere-table-size-cell-hover");
         } else {
-          cells[r][c].classList.remove("arcadia-table-size-cell-hover");
+          cells[r][c].classList.remove("westmere-table-size-cell-hover");
         }
       }
     }
   }
-  const sizeLabel = dropdown.createDiv({ cls: "arcadia-table-size-label", text: "Hover to select size" });
+  const sizeLabel = dropdown.createDiv({ cls: "westmere-table-size-label", text: "Hover to select size" });
   positionDropdown(plugin, dropdown, anchor);
 }
 function insertSizedTable(plugin, ctx, rows, cols) {
@@ -3692,14 +3692,14 @@ function insertSizedTable(plugin, ctx, rows, cols) {
 }
 function openTableTemplatesDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Table templates" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Table templates" });
   for (const tmpl of TABLE_TEMPLATES) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian16.setIcon)(iconSpan, tmpl.icon);
     item.createSpan({ text: tmpl.name });
-    item.createSpan({ cls: "arcadia-dropdown-item-hint", text: tmpl.desc });
+    item.createSpan({ cls: "westmere-dropdown-item-hint", text: tmpl.desc });
     item.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -3954,14 +3954,14 @@ function buildSlidesTab(plugin, container, ctx) {
 }
 function openLayoutsDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Slide layouts" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Slide layouts" });
   for (const layout of SLIDE_LAYOUTS) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian18.setIcon)(iconSpan, layout.icon);
     item.createSpan({ text: layout.name });
-    item.createSpan({ cls: "arcadia-dropdown-item-hint", text: layout.desc });
+    item.createSpan({ cls: "westmere-dropdown-item-hint", text: layout.desc });
     item.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -3976,10 +3976,10 @@ function openLayoutsDropdown(plugin, anchor, ctx) {
 }
 function openThemesDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Slide theme" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Slide theme" });
   for (const theme of SLIDE_THEMES) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     const iconSpan = item.createSpan();
     (0, import_obsidian18.setIcon)(iconSpan, theme.icon);
     item.createSpan({ text: theme.name });
@@ -4094,14 +4094,14 @@ function buildTheologyTab(plugin, container, ctx) {
   addGroup(container, "Hover lookup", hoverBtns);
 }
 function buildLockedPanel(plugin, container) {
-  const panel = container.createDiv({ cls: "arcadia-premium-panel" });
-  const iconEl = panel.createSpan({ cls: "arcadia-premium-panel-icon" });
+  const panel = container.createDiv({ cls: "westmere-premium-panel" });
+  const iconEl = panel.createSpan({ cls: "westmere-premium-panel-icon" });
   (0, import_obsidian19.setIcon)(iconEl, "lock");
   panel.createSpan({
-    cls: "arcadia-premium-panel-text",
+    cls: "westmere-premium-panel-text",
     text: "The theology tab (scripture blocks, hover lookup, commentary) is a premium feature."
   });
-  const unlockBtn = panel.createEl("button", { cls: "arcadia-btn arcadia-premium-panel-btn", text: "Unlock premium" });
+  const unlockBtn = panel.createEl("button", { cls: "westmere-btn westmere-premium-panel-btn", text: "Unlock premium" });
   unlockBtn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -4110,12 +4110,12 @@ function buildLockedPanel(plugin, container) {
 }
 function openScriptureDropdown(plugin, anchor, ctx) {
   closeDropdowns(plugin);
-  const dropdown = createDiv({ cls: "arcadia-dropdown-menu" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-title", text: "Insert scripture block" });
-  const currentEl = dropdown.createDiv({ cls: "arcadia-dropdown-subtitle" });
+  const dropdown = createDiv({ cls: "westmere-dropdown-menu" });
+  dropdown.createDiv({ cls: "westmere-dropdown-title", text: "Insert scripture block" });
+  const currentEl = dropdown.createDiv({ cls: "westmere-dropdown-subtitle" });
   currentEl.createSpan({ text: `Current: ${plugin.settings.scriptureTranslation}` });
-  dropdown.createDiv({ cls: "arcadia-dropdown-divider" });
-  const insertItem = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+  dropdown.createDiv({ cls: "westmere-dropdown-divider" });
+  const insertItem = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
   const insertIcon = insertItem.createSpan();
   (0, import_obsidian19.setIcon)(insertIcon, "book-open");
   insertItem.createSpan({ text: `Insert block (${plugin.settings.scriptureTranslation})` });
@@ -4127,17 +4127,17 @@ function openScriptureDropdown(plugin, anchor, ctx) {
       insertScriptureBlock(plugin, activeCtx.editor);
     closeDropdowns(plugin);
   });
-  dropdown.createDiv({ cls: "arcadia-dropdown-divider" });
-  dropdown.createDiv({ cls: "arcadia-dropdown-section-label", text: "Switch translation" });
+  dropdown.createDiv({ cls: "westmere-dropdown-divider" });
+  dropdown.createDiv({ cls: "westmere-dropdown-section-label", text: "Switch translation" });
   for (const [abbr, fullName] of Object.entries(BIBLE_TRANSLATIONS)) {
-    const item = dropdown.createEl("button", { cls: "arcadia-dropdown-item" });
+    const item = dropdown.createEl("button", { cls: "westmere-dropdown-item" });
     if (abbr === plugin.settings.scriptureTranslation) {
-      item.classList.add("arcadia-dropdown-item-active");
+      item.classList.add("westmere-dropdown-item-active");
     }
     const iconSpan = item.createSpan();
     (0, import_obsidian19.setIcon)(iconSpan, abbr === plugin.settings.scriptureTranslation ? "check" : "book");
     item.createSpan({ text: abbr });
-    item.createSpan({ cls: "arcadia-dropdown-item-hint", text: fullName });
+    item.createSpan({ cls: "westmere-dropdown-item-hint", text: fullName });
     item.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -4152,7 +4152,7 @@ function openScriptureDropdown(plugin, anchor, ctx) {
 }
 
 // src/ribbon/ribbon.ts
-var RIBBON_HOST_CLASS = "arcadia-ribbon-host";
+var RIBBON_HOST_CLASS = "westmere-ribbon-host";
 function removeToolbar(plugin) {
   var _a;
   if (plugin.toolbarEl) {
@@ -4169,8 +4169,8 @@ function updateToolbar(plugin) {
   removeToolbar(plugin);
   const isReading = isReadingView(view);
   const ctx = isReading ? null : getActiveEditor(plugin);
-  plugin.toolbarEl = createDiv({ cls: "arcadia-ribbon" });
-  const tabBar = createDiv({ cls: "arcadia-ribbon-tabbar" });
+  plugin.toolbarEl = createDiv({ cls: "westmere-ribbon" });
+  const tabBar = createDiv({ cls: "westmere-ribbon-tabbar" });
   const tabs = [
     { id: "home", label: "Home", icon: "home", setting: "showHomeTab" },
     { id: "insert", label: "Insert", icon: "plus-circle", setting: "showInsertTab" },
@@ -4188,14 +4188,14 @@ function updateToolbar(plugin) {
     if (!plugin.settings[tab.setting])
       continue;
     const tabBtn = tabBar.createEl("button", {
-      cls: `arcadia-ribbon-tab${plugin.settings.activeTab === tab.id ? " arcadia-ribbon-tab-active" : ""}`
+      cls: `westmere-ribbon-tab${plugin.settings.activeTab === tab.id ? " westmere-ribbon-tab-active" : ""}`
     });
     tabBtn.dataset.tab = tab.id;
-    const iconSpan = tabBtn.createSpan({ cls: "arcadia-ribbon-tab-icon" });
+    const iconSpan = tabBtn.createSpan({ cls: "westmere-ribbon-tab-icon" });
     (0, import_obsidian20.setIcon)(iconSpan, tab.icon);
     tabBtn.appendText(tab.label);
     if (tab.id === "theology" && !plugin.isPremium) {
-      const lockSpan = tabBtn.createSpan({ cls: "arcadia-ribbon-tab-lock" });
+      const lockSpan = tabBtn.createSpan({ cls: "westmere-ribbon-tab-lock" });
       (0, import_obsidian20.setIcon)(lockSpan, "lock");
     }
     tabBtn.addEventListener("click", (e) => {
@@ -4208,27 +4208,27 @@ function updateToolbar(plugin) {
       plugin.updateToolbar();
     });
   }
-  const tabWrapper = plugin.toolbarEl.createDiv({ cls: "arcadia-ribbon-tabbar-wrapper" });
-  const scrollLeft = tabWrapper.createEl("button", { cls: "arcadia-tab-scroll-btn arcadia-tab-scroll-left" });
+  const tabWrapper = plugin.toolbarEl.createDiv({ cls: "westmere-ribbon-tabbar-wrapper" });
+  const scrollLeft = tabWrapper.createEl("button", { cls: "westmere-tab-scroll-btn westmere-tab-scroll-left" });
   (0, import_obsidian20.setIcon)(scrollLeft, "chevron-left");
   scrollLeft.addEventListener("click", () => tabBar.scrollBy({ left: -120, behavior: "smooth" }));
   tabWrapper.appendChild(tabBar);
-  const scrollRight = tabWrapper.createEl("button", { cls: "arcadia-tab-scroll-btn arcadia-tab-scroll-right" });
+  const scrollRight = tabWrapper.createEl("button", { cls: "westmere-tab-scroll-btn westmere-tab-scroll-right" });
   (0, import_obsidian20.setIcon)(scrollRight, "chevron-right");
   scrollRight.addEventListener("click", () => tabBar.scrollBy({ left: 120, behavior: "smooth" }));
   const updateScrollArrows = () => {
     const canScrollL = tabBar.scrollLeft > 0;
     const canScrollR = tabBar.scrollLeft + tabBar.clientWidth < tabBar.scrollWidth - 1;
-    scrollLeft.classList.toggle("arcadia-tab-scroll-visible", canScrollL);
-    scrollRight.classList.toggle("arcadia-tab-scroll-visible", canScrollR);
+    scrollLeft.classList.toggle("westmere-tab-scroll-visible", canScrollL);
+    scrollRight.classList.toggle("westmere-tab-scroll-visible", canScrollR);
   };
   tabBar.addEventListener("scroll", updateScrollArrows);
   window.setTimeout(updateScrollArrows, 50);
-  const activeTabEl = tabBar.querySelector(".arcadia-ribbon-tab-active");
+  const activeTabEl = tabBar.querySelector(".westmere-ribbon-tab-active");
   if (activeTabEl) {
     window.setTimeout(() => activeTabEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }), 60);
   }
-  const content = plugin.toolbarEl.createDiv({ cls: "arcadia-ribbon-content" });
+  const content = plugin.toolbarEl.createDiv({ cls: "westmere-ribbon-content" });
   const editorTabs = ["home", "insert", "theology", "canvas", "references", "templates", "data"];
   const activeTab = plugin.settings.activeTab;
   if (ctx) {
@@ -4269,7 +4269,7 @@ function updateToolbar(plugin) {
     }
   } else {
     if (editorTabs.includes(activeTab)) {
-      content.createDiv({ cls: "arcadia-reading-notice", text: "Switch to editing view to use this tab" });
+      content.createDiv({ cls: "westmere-reading-notice", text: "Switch to editing view to use this tab" });
     } else {
       switch (activeTab) {
         case "navigate":
@@ -4353,7 +4353,7 @@ async function fetchBibleText(plugin, ref) {
     } else if (data.text) {
       result = escapeHtml(data.text.trim());
     }
-    const formatted = `<div class="arcadia-popup-source">${escapeHtml(data.translation_name || trans.toUpperCase())}</div>${result}`;
+    const formatted = `<div class="westmere-popup-source">${escapeHtml(data.translation_name || trans.toUpperCase())}</div>${result}`;
     cacheSet(plugin, cacheKey, formatted);
     return formatted;
   } catch (err) {
@@ -4381,7 +4381,7 @@ async function fetchCommentary(plugin, ref) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(chapterHtml, "text/html");
     const verseText = extractVerseCommentary(doc, ref.verse);
-    const formatted = `<div class="arcadia-popup-source">${escapeHtml(commentary.name)}</div>${verseText}`;
+    const formatted = `<div class="westmere-popup-source">${escapeHtml(commentary.name)}</div>${verseText}`;
     cacheSet(plugin, cacheKey, formatted);
     return formatted;
   } catch (err) {
@@ -4424,7 +4424,7 @@ async function fetchDictionary(plugin, ref) {
     return cached;
   try {
     await fetchBibleText(plugin, ref);
-    const result = `<div class="arcadia-popup-source">${escapeHtml(dict.name)}</div><em>Dictionary lookup for ${ref.canonical} ${ref.chapter}:${ref.verse}</em><br><br><small>Tip: Dictionary mode works best with an AI API key configured. Enable AI in settings for automatic term identification and lookup.</small>`;
+    const result = `<div class="westmere-popup-source">${escapeHtml(dict.name)}</div><em>Dictionary lookup for ${ref.canonical} ${ref.chapter}:${ref.verse}</em><br><br><small>Tip: Dictionary mode works best with an AI API key configured. Enable AI in settings for automatic term identification and lookup.</small>`;
     cacheSet(plugin, cacheKey, result);
     return result;
   } catch (err) {
@@ -4449,19 +4449,19 @@ function showScripturePopup(plugin, anchorEl, refText) {
   plugin.hoverTimeout = window.setTimeout(() => {
     void (async () => {
       plugin.hideScripturePopup();
-      const popup = createDiv({ cls: "arcadia-scripture-popup" });
+      const popup = createDiv({ cls: "westmere-scripture-popup" });
       popup.dataset.ref = refText;
-      const header = popup.createDiv({ cls: "arcadia-popup-header" });
+      const header = popup.createDiv({ cls: "westmere-popup-header" });
       header.createSpan({
-        cls: "arcadia-popup-ref",
+        cls: "westmere-popup-ref",
         text: `${ref.canonical} ${ref.chapter}:${ref.verse}${ref.endVerse ? "\u2013" + ref.endVerse : ""}`
       });
       const mode = plugin.settings.hoverMode;
       header.createSpan({
-        cls: "arcadia-popup-mode",
+        cls: "westmere-popup-mode",
         text: mode.charAt(0).toUpperCase() + mode.slice(1)
       });
-      const content = popup.createDiv({ cls: "arcadia-popup-content" });
+      const content = popup.createDiv({ cls: "westmere-popup-content" });
       content.createEl("em", { text: "Loading..." });
       activeDocument.body.appendChild(popup);
       plugin.scripturePopupEl = popup;
@@ -4552,14 +4552,14 @@ function setupScriptureHover(plugin, registerMarkdownPostProcessor, registerEdit
         if (match.index > lastIdx) {
           frag.appendText(text.substring(lastIdx, match.index));
         }
-        const span = frag.createSpan({ cls: "arcadia-scripture-ref", text: match.text });
+        const span = frag.createSpan({ cls: "westmere-scripture-ref", text: match.text });
         span.dataset.ref = match.text;
         span.addEventListener("mouseenter", () => {
           showScripturePopup(plugin, span, match.text);
         });
         span.addEventListener("mouseleave", (e) => {
           const related = e.relatedTarget;
-          if (related && related.closest(".arcadia-scripture-popup"))
+          if (related && related.closest(".westmere-scripture-popup"))
             return;
           window.setTimeout(() => {
             if (plugin.scripturePopupEl && !plugin.scripturePopupEl.matches(":hover")) {
@@ -4608,7 +4608,7 @@ function setupScriptureHover(plugin, registerMarkdownPostProcessor, registerEdit
                 from + m.index,
                 from + m.index + m[0].length,
                 Decoration.mark({
-                  class: "arcadia-scripture-ref",
+                  class: "westmere-scripture-ref",
                   attributes: { "data-ref": m[0] }
                 })
               );
@@ -4623,10 +4623,10 @@ function setupScriptureHover(plugin, registerMarkdownPostProcessor, registerEdit
     registerDomEvent(activeDocument, "mouseover", (e) => {
       var _a;
       const target = e.target;
-      if (target.closest(".arcadia-scripture-popup"))
+      if (target.closest(".westmere-scripture-popup"))
         return;
-      if (((_a = target.classList) == null ? void 0 : _a.contains("arcadia-scripture-ref")) || target.closest(".arcadia-scripture-ref")) {
-        const refEl = target.classList.contains("arcadia-scripture-ref") ? target : target.closest(".arcadia-scripture-ref");
+      if (((_a = target.classList) == null ? void 0 : _a.contains("westmere-scripture-ref")) || target.closest(".westmere-scripture-ref")) {
+        const refEl = target.classList.contains("westmere-scripture-ref") ? target : target.closest(".westmere-scripture-ref");
         if (refEl && refEl.dataset.ref) {
           showScripturePopup(plugin, refEl, refEl.dataset.ref);
         }
@@ -4755,7 +4755,7 @@ function registerCommands(plugin) {
 }
 
 // src/main.ts
-var ArcadiaToolbarPlugin = class extends import_obsidian23.Plugin {
+var WestmereToolbarPlugin = class extends import_obsidian23.Plugin {
   constructor() {
     super(...arguments);
     this.toolbarEl = null;
@@ -4768,7 +4768,7 @@ var ArcadiaToolbarPlugin = class extends import_obsidian23.Plugin {
   }
   async onload() {
     await this.loadSettings();
-    this.registerView(VIEW_TYPE_TOC, (leaf) => new ArcadiaTOCView(leaf, this));
+    this.registerView(VIEW_TYPE_TOC, (leaf) => new WestmereTOCView(leaf, this));
     setupScriptureHover(
       this,
       (cb) => this.registerMarkdownPostProcessor(cb),
@@ -4778,7 +4778,7 @@ var ArcadiaToolbarPlugin = class extends import_obsidian23.Plugin {
     this.registerDomEvent(activeDocument, "click", (e) => {
       if (this.activeDropdown) {
         const target = e.target;
-        if (!target.closest(".arcadia-dropdown-wrapper")) {
+        if (!target.closest(".westmere-dropdown-wrapper")) {
           this.closeDropdowns();
         }
       }
@@ -4796,7 +4796,7 @@ var ArcadiaToolbarPlugin = class extends import_obsidian23.Plugin {
     this.addRibbonIcon("list-tree", "Toggle table of contents", () => {
       void this.toggleTOC();
     });
-    this.addSettingTab(new ArcadiaToolbarSettingTab(this.app, this));
+    this.addSettingTab(new WestmereToolbarSettingTab(this.app, this));
     this.app.workspace.onLayoutReady(() => {
       this.updateToolbar();
       if (this.settings.tocPinned && this.settings.tocShowOnStartup) {
@@ -4861,7 +4861,7 @@ var ArcadiaToolbarPlugin = class extends import_obsidian23.Plugin {
       this.settings.isPro = false;
       await this.saveSettings();
       if (hadPremium) {
-        new import_obsidian23.Notice("Arcadia Toolbar: your license key is no longer valid. Premium features are disabled. Check your key in settings.");
+        new import_obsidian23.Notice("Westmere Toolbar: your license key is no longer valid. Premium features are disabled. Check your key in settings.");
       }
     }
   }
@@ -4887,7 +4887,7 @@ var ArcadiaToolbarPlugin = class extends import_obsidian23.Plugin {
     }
   }
   // ========================================================================
-  // DELEGATED METHODS (implementing ArcadiaPluginInterface)
+  // DELEGATED METHODS (implementing WestmerePluginInterface)
   // ========================================================================
   updateToolbar() {
     updateToolbar(this);

@@ -1,8 +1,8 @@
-# Arcadia Toolbar
+# Westmere Toolbar
 
-![Arcadia Toolbar](docs/screenshot.png)
+![Westmere Toolbar](docs/screenshot.png)
 
-Arcadia Toolbar brings a Word-processor-style ribbon to Obsidian: eleven tabs of one-click tools for formatting, tables, citations, slides, navigation, and study work, all sitting above the editor where you expect them. If you came to Obsidian from Word, OneNote, or Google Docs and miss having your tools visible, this plugin closes that gap without changing how your Markdown files are stored.
+Westmere Toolbar brings a Word-processor-style ribbon to Obsidian: eleven tabs of one-click tools for formatting, tables, citations, slides, navigation, and study work, all sitting above the editor where you expect them. If you came to Obsidian from Word, OneNote, or Google Docs and miss having your tools visible, this plugin closes that gap without changing how your Markdown files are stored.
 
 ![Version](https://img.shields.io/badge/version-3.0.10-blue)
 ![Obsidian](https://img.shields.io/badge/Obsidian-1.0+-purple)
@@ -32,15 +32,15 @@ The Community Plugins listing is pending review. Until it is approved, install w
 
 ### Manual install (GitHub releases)
 
-1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [GitHub release](https://github.com/Arcadia-Studio/obsidian-arcadia-toolbar/releases)
-2. Create the folder `.obsidian/plugins/arcadia-toolbar/` inside your vault and copy the three files into it
-3. Reload Obsidian, then enable Arcadia Toolbar under Settings > Community plugins
+1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [GitHub release](https://github.com/Westmere-Media/obsidian-westmere-toolbar/releases)
+2. Create the folder `.obsidian/plugins/westmere-toolbar/` inside your vault and copy the three files into it
+3. Reload Obsidian, then enable Westmere Toolbar under Settings > Community plugins
 
 ### BRAT
 
 1. Install the [BRAT](https://obsidian.md/plugins?id=obsidian42-brat) plugin
-2. In BRAT, choose "Add beta plugin" and enter `Arcadia-Studio/obsidian-arcadia-toolbar`
-3. Enable Arcadia Toolbar under Settings > Community plugins
+2. In BRAT, choose "Add beta plugin" and enter `Westmere-Media/obsidian-westmere-toolbar`
+3. Enable Westmere Toolbar under Settings > Community plugins
 
 ## Quick start
 
@@ -71,11 +71,11 @@ The ribbon hides its editing tabs in reading view and shows a short notice inste
 
 Core features are free. The Theology tab, scripture hover lookup, and the AI tools row require a premium license from [arcadia-studio.lemonsqueezy.com](https://arcadia-studio.lemonsqueezy.com).
 
-To activate: Settings > Arcadia Toolbar > License key, then click Validate. Validation is cached, and a grace period keeps premium features working when you are offline.
+To activate: Settings > Westmere Toolbar > License key, then click Validate. Validation is cached, and a grace period keeps premium features working when you are offline.
 
 ## Support
 
-Questions, bug reports, and feature requests: [arcadiastudio77@gmail.com](mailto:arcadiastudio77@gmail.com), or open an issue on the [GitHub repository](https://github.com/Arcadia-Studio/obsidian-arcadia-toolbar).
+Questions, bug reports, and feature requests: [arcadiastudio77@gmail.com](mailto:arcadiastudio77@gmail.com), or open an issue on the [GitHub repository](https://github.com/Westmere-Media/obsidian-westmere-toolbar).
 
 ## License
 

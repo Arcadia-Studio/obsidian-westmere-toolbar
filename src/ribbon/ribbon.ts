@@ -1,5 +1,5 @@
 import { setIcon } from 'obsidian';
-import type { ArcadiaPluginInterface, ArcadiaToolbarSettings, EditorContext } from '../types';
+import type { WestmerePluginInterface, WestmereToolbarSettings, EditorContext } from '../types';
 import { isReadingView, getActiveEditor, getActiveMarkdownView } from '../utils/dom';
 import { buildHomeTab } from './tab-home';
 import { buildInsertTab } from './tab-insert';
@@ -17,9 +17,9 @@ import { buildTheologyTab } from './tab-theology';
  * Marks the note's content area while it holds the ribbon, so the stylesheet can stack the
  * ribbon above the editor instead of letting the editor overflow underneath it.
  */
-const RIBBON_HOST_CLASS = 'arcadia-ribbon-host';
+const RIBBON_HOST_CLASS = 'westmere-ribbon-host';
 
-export function removeToolbar(plugin: ArcadiaPluginInterface): void {
+export function removeToolbar(plugin: WestmerePluginInterface): void {
 	if (plugin.toolbarEl) {
 		plugin.toolbarEl.parentElement?.removeClass(RIBBON_HOST_CLASS);
 		plugin.toolbarEl.remove();
@@ -27,7 +27,7 @@ export function removeToolbar(plugin: ArcadiaPluginInterface): void {
 	}
 }
 
-export function updateToolbar(plugin: ArcadiaPluginInterface): void {
+export function updateToolbar(plugin: WestmerePluginInterface): void {
 	// Any open dropdown is anchored to the old toolbar; close it before re-rendering
 	plugin.closeDropdowns();
 	const view = getActiveMarkdownView(plugin);
@@ -38,12 +38,12 @@ export function updateToolbar(plugin: ArcadiaPluginInterface): void {
 	const ctx: EditorContext | null = isReading ? null : getActiveEditor(plugin);
 
 	// Create ribbon container
-	plugin.toolbarEl = createDiv({ cls: 'arcadia-ribbon' });
+	plugin.toolbarEl = createDiv({ cls: 'westmere-ribbon' });
 
 	// Tab bar
-	const tabBar = createDiv({ cls: 'arcadia-ribbon-tabbar' });
+	const tabBar = createDiv({ cls: 'westmere-ribbon-tabbar' });
 
-	const tabs: { id: string; label: string; icon: string; setting: keyof ArcadiaToolbarSettings }[] = [
+	const tabs: { id: string; label: string; icon: string; setting: keyof WestmereToolbarSettings }[] = [
 		{ id: 'home', label: 'Home', icon: 'home', setting: 'showHomeTab' },
 		{ id: 'insert', label: 'Insert', icon: 'plus-circle', setting: 'showInsertTab' },
 		{ id: 'theology', label: 'Theology', icon: 'book-open', setting: 'showTheologyTab' },
@@ -61,18 +61,18 @@ export function updateToolbar(plugin: ArcadiaPluginInterface): void {
 		if (!plugin.settings[tab.setting]) continue;
 
 		const tabBtn = tabBar.createEl('button', {
-			cls: `arcadia-ribbon-tab${plugin.settings.activeTab === tab.id ? ' arcadia-ribbon-tab-active' : ''}`,
+			cls: `westmere-ribbon-tab${plugin.settings.activeTab === tab.id ? ' westmere-ribbon-tab-active' : ''}`,
 		});
 		tabBtn.dataset.tab = tab.id;
 
-		const iconSpan = tabBtn.createSpan({ cls: 'arcadia-ribbon-tab-icon' });
+		const iconSpan = tabBtn.createSpan({ cls: 'westmere-ribbon-tab-icon' });
 		setIcon(iconSpan, tab.icon);
 
 		tabBtn.appendText(tab.label);
 
 		// Mark premium-gated tabs for free users
 		if (tab.id === 'theology' && !plugin.isPremium) {
-			const lockSpan = tabBtn.createSpan({ cls: 'arcadia-ribbon-tab-lock' });
+			const lockSpan = tabBtn.createSpan({ cls: 'westmere-ribbon-tab-lock' });
 			setIcon(lockSpan, 'lock');
 		}
 
@@ -89,15 +89,15 @@ export function updateToolbar(plugin: ArcadiaPluginInterface): void {
 	}
 
 	// Wrap tab bar with scroll arrows
-	const tabWrapper = plugin.toolbarEl.createDiv({ cls: 'arcadia-ribbon-tabbar-wrapper' });
+	const tabWrapper = plugin.toolbarEl.createDiv({ cls: 'westmere-ribbon-tabbar-wrapper' });
 
-	const scrollLeft = tabWrapper.createEl('button', { cls: 'arcadia-tab-scroll-btn arcadia-tab-scroll-left' });
+	const scrollLeft = tabWrapper.createEl('button', { cls: 'westmere-tab-scroll-btn westmere-tab-scroll-left' });
 	setIcon(scrollLeft, 'chevron-left');
 	scrollLeft.addEventListener('click', () => tabBar.scrollBy({ left: -120, behavior: 'smooth' }));
 
 	tabWrapper.appendChild(tabBar);
 
-	const scrollRight = tabWrapper.createEl('button', { cls: 'arcadia-tab-scroll-btn arcadia-tab-scroll-right' });
+	const scrollRight = tabWrapper.createEl('button', { cls: 'westmere-tab-scroll-btn westmere-tab-scroll-right' });
 	setIcon(scrollRight, 'chevron-right');
 	scrollRight.addEventListener('click', () => tabBar.scrollBy({ left: 120, behavior: 'smooth' }));
 
@@ -105,20 +105,20 @@ export function updateToolbar(plugin: ArcadiaPluginInterface): void {
 	const updateScrollArrows = () => {
 		const canScrollL = tabBar.scrollLeft > 0;
 		const canScrollR = tabBar.scrollLeft + tabBar.clientWidth < tabBar.scrollWidth - 1;
-		scrollLeft.classList.toggle('arcadia-tab-scroll-visible', canScrollL);
-		scrollRight.classList.toggle('arcadia-tab-scroll-visible', canScrollR);
+		scrollLeft.classList.toggle('westmere-tab-scroll-visible', canScrollL);
+		scrollRight.classList.toggle('westmere-tab-scroll-visible', canScrollR);
 	};
 	tabBar.addEventListener('scroll', updateScrollArrows);
 	window.setTimeout(updateScrollArrows, 50);
 
 	// Auto-scroll active tab into view
-	const activeTabEl = tabBar.querySelector('.arcadia-ribbon-tab-active') as HTMLElement;
+	const activeTabEl = tabBar.querySelector('.westmere-ribbon-tab-active') as HTMLElement;
 	if (activeTabEl) {
 		window.setTimeout(() => activeTabEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 60);
 	}
 
 	// Tab content
-	const content = plugin.toolbarEl.createDiv({ cls: 'arcadia-ribbon-content' });
+	const content = plugin.toolbarEl.createDiv({ cls: 'westmere-ribbon-content' });
 
 	const editorTabs = ['home', 'insert', 'theology', 'canvas', 'references', 'templates', 'data'];
 	const activeTab = plugin.settings.activeTab;
@@ -139,7 +139,7 @@ export function updateToolbar(plugin: ArcadiaPluginInterface): void {
 		}
 	} else {
 		if (editorTabs.includes(activeTab)) {
-			content.createDiv({ cls: 'arcadia-reading-notice', text: 'Switch to editing view to use this tab' });
+			content.createDiv({ cls: 'westmere-reading-notice', text: 'Switch to editing view to use this tab' });
 		} else {
 			switch (activeTab) {
 				case 'navigate': buildNavigateTab(plugin, content, null); break;

@@ -1,15 +1,15 @@
 import { App, Plugin, PluginSettingTab, Setting } from 'obsidian';
-import type { ArcadiaPluginInterface, ArcadiaToolbarSettings } from './types';
+import type { WestmerePluginInterface, WestmereToolbarSettings } from './types';
 import { BIBLE_TRANSLATIONS, COMMENTARIES, BIBLE_DICTIONARIES, AI_PROVIDERS } from './types';
 import { validateLicense, hasActiveLicense } from './license';
 
 /** Settings keys whose value is a boolean (the tab visibility toggles). */
-type BooleanSettingKey = { [K in keyof ArcadiaToolbarSettings]: ArcadiaToolbarSettings[K] extends boolean ? K : never }[keyof ArcadiaToolbarSettings];
+type BooleanSettingKey = { [K in keyof WestmereToolbarSettings]: WestmereToolbarSettings[K] extends boolean ? K : never }[keyof WestmereToolbarSettings];
 
-export class ArcadiaToolbarSettingTab extends PluginSettingTab {
-	plugin: ArcadiaPluginInterface;
+export class WestmereToolbarSettingTab extends PluginSettingTab {
+	plugin: WestmerePluginInterface;
 
-	constructor(app: App, plugin: ArcadiaPluginInterface & Plugin) {
+	constructor(app: App, plugin: WestmerePluginInterface & Plugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}
@@ -199,7 +199,7 @@ export class ArcadiaToolbarSettingTab extends PluginSettingTab {
 			.setDesc("Your API key (stored locally in this vault's data.json)")
 			.addText(t => {
 				t.inputEl.type = 'password';
-				t.inputEl.addClass('arcadia-api-key-input');
+				t.inputEl.addClass('westmere-api-key-input');
 				t.setPlaceholder('sk-...')
 					.setValue(this.plugin.settings.aiApiKey)
 					.onChange(async v => {

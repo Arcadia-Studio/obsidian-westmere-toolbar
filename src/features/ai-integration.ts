@@ -1,5 +1,5 @@
 import { requestUrl, Editor, Notice, TFile, normalizePath } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 import { AI_PROVIDERS, CITATION_STYLES } from '../types';
 
 // Minimal response shapes for the supported AI provider APIs (only the fields read here).
@@ -20,10 +20,10 @@ interface GoogleGenerateContentResponse {
 // Room for the answer after any reasoning the model does first
 const MAX_OUTPUT_TOKENS = 16000;
 
-export async function callAI(plugin: ArcadiaPluginInterface, prompt: string): Promise<string> {
+export async function callAI(plugin: WestmerePluginInterface, prompt: string): Promise<string> {
 	const provider = AI_PROVIDERS[plugin.settings.aiProvider];
 	if (!provider || !plugin.settings.aiApiKey) {
-		throw new Error('AI not configured. Set your API key in Arcadia Toolbar settings.');
+		throw new Error('AI not configured. Set your API key in Westmere Toolbar settings.');
 	}
 
 	const model = plugin.settings.aiModel || provider.models[0];
@@ -116,7 +116,7 @@ function replaceLiteral(text: string, search: string, replacement: string): stri
 	return text.replace(search, () => replacement);
 }
 
-export async function aiGenerateTable(plugin: ArcadiaPluginInterface, editor: Editor): Promise<void> {
+export async function aiGenerateTable(plugin: WestmerePluginInterface, editor: Editor): Promise<void> {
 	const description = editor.getSelection() || '';
 	if (!description.trim()) {
 		new Notice('Select text describing the table you want, then click generate');
@@ -135,7 +135,7 @@ export async function aiGenerateTable(plugin: ArcadiaPluginInterface, editor: Ed
 	}
 }
 
-export async function aiFillTableData(plugin: ArcadiaPluginInterface, editor: Editor): Promise<void> {
+export async function aiFillTableData(plugin: WestmerePluginInterface, editor: Editor): Promise<void> {
 	const { getTableContext } = await import('./table-operations');
 	const tc = getTableContext(editor);
 	if (!tc) { new Notice('Place cursor inside a table with headers'); return; }
@@ -158,7 +158,7 @@ export async function aiFillTableData(plugin: ArcadiaPluginInterface, editor: Ed
 	}
 }
 
-export async function aiAddCalculatedColumn(plugin: ArcadiaPluginInterface, editor: Editor): Promise<void> {
+export async function aiAddCalculatedColumn(plugin: WestmerePluginInterface, editor: Editor): Promise<void> {
 	const { getTableContext } = await import('./table-operations');
 	const tc = getTableContext(editor);
 	if (!tc) { new Notice('Place cursor inside a table'); return; }
@@ -180,7 +180,7 @@ export async function aiAddCalculatedColumn(plugin: ArcadiaPluginInterface, edit
 	}
 }
 
-export async function aiConvertCitationsInDocument(plugin: ArcadiaPluginInterface, editor: Editor, targetStyle: string): Promise<void> {
+export async function aiConvertCitationsInDocument(plugin: WestmerePluginInterface, editor: Editor, targetStyle: string): Promise<void> {
 	const style = CITATION_STYLES[targetStyle];
 	if (!style) return;
 
@@ -237,7 +237,7 @@ export async function aiConvertCitationsInDocument(plugin: ArcadiaPluginInterfac
 	}
 }
 
-export async function aiLinkCitations(plugin: ArcadiaPluginInterface, editor: Editor): Promise<void> {
+export async function aiLinkCitations(plugin: WestmerePluginInterface, editor: Editor): Promise<void> {
 	const text = editor.getValue();
 
 	const footnoteDefPattern = /^\[\^(\d+)\]:\s*(.+)$/gm;
@@ -287,7 +287,7 @@ ${citationList}`;
 	}
 }
 
-export async function aiNotesToSlides(plugin: ArcadiaPluginInterface, editor: Editor): Promise<void> {
+export async function aiNotesToSlides(plugin: WestmerePluginInterface, editor: Editor): Promise<void> {
 	const text = editor.getValue();
 	if (text.trim().length === 0) {
 		new Notice('Document is empty, nothing to convert');

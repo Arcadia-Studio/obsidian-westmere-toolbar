@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { TABLE_TEMPLATES } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
@@ -22,7 +22,7 @@ import {
 } from '../features/ai-integration';
 import { setIcon } from 'obsidian';
 
-export function buildDataTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildDataTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// ---- Tables group (size picker + templates dropdown) ----
 	const sizePickerTrigger = createDropdownTrigger({
 		icon: 'table',
@@ -219,14 +219,14 @@ export function buildDataTab(plugin: ArcadiaPluginInterface, container: HTMLElem
 	addGroup(container, 'AI tools', aiBtns);
 }
 
-function openTableSizeDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openTableSizeDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu arcadia-table-picker' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu westmere-table-picker' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Table size' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Table size' });
 
-	const grid = dropdown.createDiv({ cls: 'arcadia-table-size-grid' });
+	const grid = dropdown.createDiv({ cls: 'westmere-table-size-grid' });
 
 	const MAX_COLS = 8;
 	const MAX_ROWS = 8;
@@ -238,7 +238,7 @@ function openTableSizeDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLEleme
 	for (let r = 0; r < MAX_ROWS; r++) {
 		cells[r] = [];
 		for (let c = 0; c < MAX_COLS; c++) {
-			const cell = grid.createDiv({ cls: 'arcadia-table-size-cell' });
+			const cell = grid.createDiv({ cls: 'westmere-table-size-cell' });
 			cell.dataset.row = String(r + 1);
 			cell.dataset.col = String(c + 1);
 
@@ -265,20 +265,20 @@ function openTableSizeDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLEleme
 		for (let r = 0; r < MAX_ROWS; r++) {
 			for (let c = 0; c < MAX_COLS; c++) {
 				if (r < hoveredRow && c < hoveredCol) {
-					cells[r][c].classList.add('arcadia-table-size-cell-hover');
+					cells[r][c].classList.add('westmere-table-size-cell-hover');
 				} else {
-					cells[r][c].classList.remove('arcadia-table-size-cell-hover');
+					cells[r][c].classList.remove('westmere-table-size-cell-hover');
 				}
 			}
 		}
 	}
 
-	const sizeLabel = dropdown.createDiv({ cls: 'arcadia-table-size-label', text: 'Hover to select size' });
+	const sizeLabel = dropdown.createDiv({ cls: 'westmere-table-size-label', text: 'Hover to select size' });
 
 	positionDropdown(plugin, dropdown, anchor);
 }
 
-function insertSizedTable(plugin: ArcadiaPluginInterface, ctx: EditorContext | null, rows: number, cols: number): void {
+function insertSizedTable(plugin: WestmerePluginInterface, ctx: EditorContext | null, rows: number, cols: number): void {
 	const activeCtx = ctx || plugin.getActiveEditor();
 	if (!activeCtx) return;
 
@@ -294,22 +294,22 @@ function insertSizedTable(plugin: ArcadiaPluginInterface, ctx: EditorContext | n
 	activeCtx.editor.setCursor({ line: cursor.line + 1, ch: 2 });
 }
 
-function openTableTemplatesDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openTableTemplatesDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Table templates' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Table templates' });
 
 	for (const tmpl of TABLE_TEMPLATES) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, tmpl.icon);
 
 		item.createSpan({ text: tmpl.name });
 
-		item.createSpan({ cls: 'arcadia-dropdown-item-hint', text: tmpl.desc });
+		item.createSpan({ cls: 'westmere-dropdown-item-hint', text: tmpl.desc });
 
 		item.addEventListener('click', (e) => {
 			e.preventDefault();

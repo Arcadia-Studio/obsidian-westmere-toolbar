@@ -1,9 +1,9 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
 import { showDocStats, isReadingView } from '../utils/dom';
 
-export function buildViewTab(plugin: ArcadiaPluginInterface, container: HTMLElement, _ctx: EditorContext | null): void {
+export function buildViewTab(plugin: WestmerePluginInterface, container: HTMLElement, _ctx: EditorContext | null): void {
 	// ---- TOC group ----
 	const tocBtns: HTMLElement[] = [
 		createButton(plugin, {
@@ -128,7 +128,7 @@ export function buildViewTab(plugin: ArcadiaPluginInterface, container: HTMLElem
 	];
 
 	// Build a word count display button
-	const wordCountBtn = createEl('button', { cls: 'arcadia-btn arcadia-word-count' });
+	const wordCountBtn = createEl('button', { cls: 'westmere-btn westmere-word-count' });
 	wordCountBtn.setAttribute('title', 'Word count');
 	wordCountBtn.addEventListener('click', (e) => {
 		e.preventDefault();
@@ -140,9 +140,9 @@ export function buildViewTab(plugin: ArcadiaPluginInterface, container: HTMLElem
 	if (activeCtx) {
 		const text = activeCtx.editor.getValue();
 		const wordCount = text.trim().split(/\s+/).filter(w => w.length > 0).length;
-		wordCountBtn.createSpan({ cls: 'arcadia-btn-label', text: `${wordCount.toLocaleString()} words` });
+		wordCountBtn.createSpan({ cls: 'westmere-btn-label', text: `${wordCount.toLocaleString()} words` });
 	} else {
-		wordCountBtn.createSpan({ cls: 'arcadia-btn-label', text: '-- words' });
+		wordCountBtn.createSpan({ cls: 'westmere-btn-label', text: '-- words' });
 	}
 
 	infoBtns.push(wordCountBtn);

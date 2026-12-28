@@ -1,9 +1,9 @@
 import { sanitizeHTMLToDom } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 import { SCRIPTURE_REF_REGEX, BOOK_LOOKUP } from '../types';
 import { parseScriptureRef, fetchBibleText, fetchCommentary, fetchDictionary } from './bible-api';
 
-export function showScripturePopup(plugin: ArcadiaPluginInterface, anchorEl: HTMLElement, refText: string): void {
+export function showScripturePopup(plugin: WestmerePluginInterface, anchorEl: HTMLElement, refText: string): void {
 	// Scripture hover lookup is a premium feature
 	if (!plugin.isPremium) return;
 	const ref = parseScriptureRef(refText);
@@ -21,25 +21,25 @@ export function showScripturePopup(plugin: ArcadiaPluginInterface, anchorEl: HTM
 	plugin.hoverTimeout = window.setTimeout(() => { void (async () => {
 		plugin.hideScripturePopup();
 
-		const popup = createDiv({ cls: 'arcadia-scripture-popup' });
+		const popup = createDiv({ cls: 'westmere-scripture-popup' });
 		popup.dataset.ref = refText;
 
 		// Header
-		const header = popup.createDiv({ cls: 'arcadia-popup-header' });
+		const header = popup.createDiv({ cls: 'westmere-popup-header' });
 
 		header.createSpan({
-			cls: 'arcadia-popup-ref',
+			cls: 'westmere-popup-ref',
 			text: `${ref.canonical} ${ref.chapter}:${ref.verse}${ref.endVerse ? '\u2013' + ref.endVerse : ''}`,
 		});
 
 		const mode = plugin.settings.hoverMode;
 		header.createSpan({
-			cls: 'arcadia-popup-mode',
+			cls: 'westmere-popup-mode',
 			text: mode.charAt(0).toUpperCase() + mode.slice(1),
 		});
 
 		// Loading state
-		const content = popup.createDiv({ cls: 'arcadia-popup-content' });
+		const content = popup.createDiv({ cls: 'westmere-popup-content' });
 		content.createEl('em', { text: 'Loading...' });
 
 		// Position popup near the anchor element
@@ -103,7 +103,7 @@ export function showScripturePopup(plugin: ArcadiaPluginInterface, anchorEl: HTM
 	})(); }, 400);
 }
 
-export function setupScriptureHover(plugin: ArcadiaPluginInterface, registerMarkdownPostProcessor: (cb: (el: HTMLElement) => void) => void, registerEditorExtension: (ext: unknown) => void, registerDomEvent: (el: Document, event: string, cb: (e: MouseEvent) => void) => void): void {
+export function setupScriptureHover(plugin: WestmerePluginInterface, registerMarkdownPostProcessor: (cb: (el: HTMLElement) => void) => void, registerEditorExtension: (ext: unknown) => void, registerDomEvent: (el: Document, event: string, cb: (e: MouseEvent) => void) => void): void {
 	// === READING MODE: MarkdownPostProcessor ===
 	registerMarkdownPostProcessor((el: HTMLElement) => {
 		if (plugin.settings.hoverMode === 'off' || !plugin.isPremium) return;
@@ -136,7 +136,7 @@ export function setupScriptureHover(plugin: ArcadiaPluginInterface, registerMark
 				if (match.index > lastIdx) {
 					frag.appendText(text.substring(lastIdx, match.index));
 				}
-				const span = frag.createSpan({ cls: 'arcadia-scripture-ref', text: match.text });
+				const span = frag.createSpan({ cls: 'westmere-scripture-ref', text: match.text });
 				span.dataset.ref = match.text;
 
 				span.addEventListener('mouseenter', () => {
@@ -144,7 +144,7 @@ export function setupScriptureHover(plugin: ArcadiaPluginInterface, registerMark
 				});
 				span.addEventListener('mouseleave', (e) => {
 					const related = e.relatedTarget as HTMLElement;
-					if (related && related.closest('.arcadia-scripture-popup')) return;
+					if (related && related.closest('.westmere-scripture-popup')) return;
 					window.setTimeout(() => {
 						if (plugin.scripturePopupEl && !plugin.scripturePopupEl.matches(':hover')) {
 							plugin.hideScripturePopup();
@@ -218,7 +218,7 @@ export function setupScriptureHover(plugin: ArcadiaPluginInterface, registerMark
 								from + m.index,
 								from + m.index + m[0].length,
 								Decoration.mark({
-									class: 'arcadia-scripture-ref',
+									class: 'westmere-scripture-ref',
 									attributes: { 'data-ref': m[0] },
 								})
 							);
@@ -235,11 +235,11 @@ export function setupScriptureHover(plugin: ArcadiaPluginInterface, registerMark
 		// Add hover listener for CM6 decorated spans
 		registerDomEvent(activeDocument, 'mouseover', (e: MouseEvent) => {
 			const target = e.target as HTMLElement;
-			if (target.closest('.arcadia-scripture-popup')) return;
-			if (target.classList?.contains('arcadia-scripture-ref') || target.closest('.arcadia-scripture-ref')) {
-				const refEl = target.classList.contains('arcadia-scripture-ref')
+			if (target.closest('.westmere-scripture-popup')) return;
+			if (target.classList?.contains('westmere-scripture-ref') || target.closest('.westmere-scripture-ref')) {
+				const refEl = target.classList.contains('westmere-scripture-ref')
 					? target
-					: target.closest('.arcadia-scripture-ref') as HTMLElement;
+					: target.closest('.westmere-scripture-ref') as HTMLElement;
 				if (refEl && refEl.dataset.ref) {
 					showScripturePopup(plugin, refEl, refEl.dataset.ref);
 				}

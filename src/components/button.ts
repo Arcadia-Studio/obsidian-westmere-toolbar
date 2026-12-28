@@ -1,5 +1,5 @@
 import { setIcon } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 import { PremiumModal } from '../premium-modal';
 
 export interface ButtonOptions {
@@ -13,7 +13,7 @@ export interface ButtonOptions {
 	active?: boolean;
 }
 
-export function createButton(plugin: ArcadiaPluginInterface, options: ButtonOptions): HTMLButtonElement {
+export function createButton(plugin: WestmerePluginInterface, options: ButtonOptions): HTMLButtonElement {
 	const { icon, tooltip, action, label, pluginId, requiresAI, requiresPremium, active } = options;
 
 	// Determine enabled state
@@ -32,19 +32,19 @@ export function createButton(plugin: ArcadiaPluginInterface, options: ButtonOpti
 
 	const locked = requiresPremium === true && !plugin.isPremium;
 
-	const el = createEl('button', { cls: 'arcadia-btn' });
+	const el = createEl('button', { cls: 'westmere-btn' });
 
 	if (!enabled && !locked) {
-		el.classList.add('arcadia-btn-disabled');
+		el.classList.add('westmere-btn-disabled');
 	}
 	if (locked) {
-		el.classList.add('arcadia-btn-locked');
+		el.classList.add('westmere-btn-locked');
 	}
 	if (requiresAI && enabled && !locked) {
-		el.classList.add('arcadia-ai-btn');
+		el.classList.add('westmere-ai-btn');
 	}
 	if (active) {
-		el.classList.add('arcadia-btn-active');
+		el.classList.add('westmere-btn-active');
 	}
 
 	el.setAttribute('aria-label', tooltip);
@@ -56,7 +56,7 @@ export function createButton(plugin: ArcadiaPluginInterface, options: ButtonOpti
 	setIcon(el, icon);
 
 	if (label) {
-		el.createSpan({ cls: 'arcadia-btn-label', text: label });
+		el.createSpan({ cls: 'westmere-btn-label', text: label });
 	}
 
 	if (locked) {

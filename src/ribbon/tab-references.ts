@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { CITATION_STYLES } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
@@ -15,7 +15,7 @@ import {
 import { PremiumModal } from '../premium-modal';
 import { setIcon } from 'obsidian';
 
-export function buildReferencesTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildReferencesTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// ---- Citations dropdown ----
 	const citationTrigger = createDropdownTrigger({
 		icon: 'book-marked',
@@ -69,17 +69,17 @@ export function buildReferencesTab(plugin: ArcadiaPluginInterface, container: HT
 }
 
 function openCitationDropdown(
-	plugin: ArcadiaPluginInterface,
+	plugin: WestmerePluginInterface,
 	anchor: HTMLElement,
 	ctx: EditorContext | null,
 	mode: 'footnote' | 'inline'
 ): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
 	dropdown.createDiv({
-		cls: 'arcadia-dropdown-title',
+		cls: 'westmere-dropdown-title',
 		text: mode === 'footnote' ? 'Footnote citation style' : 'Inline citation style',
 	});
 
@@ -87,14 +87,14 @@ function openCitationDropdown(
 		if (mode === 'footnote' && style.type !== 'footnote') continue;
 		if (mode === 'inline' && style.type !== 'inline') continue;
 
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, 'book-open');
 
 		item.createSpan({ text: style.name });
 
-		item.createSpan({ cls: 'arcadia-dropdown-item-hint', text: style.template });
+		item.createSpan({ cls: 'westmere-dropdown-item-hint', text: style.template });
 
 		item.addEventListener('click', (e) => {
 			e.preventDefault();
@@ -114,21 +114,21 @@ function openCitationDropdown(
 }
 
 function openAIConvertDropdown(
-	plugin: ArcadiaPluginInterface,
+	plugin: WestmerePluginInterface,
 	anchor: HTMLElement,
 	ctx: EditorContext | null
 ): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Convert citations to...' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Convert citations to...' });
 
 	for (const [key, style] of Object.entries(CITATION_STYLES)) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		if (!plugin.isAIConfigured()) {
-			item.classList.add('arcadia-btn-disabled');
+			item.classList.add('westmere-btn-disabled');
 		}
 
 		const iconSpan = item.createSpan();

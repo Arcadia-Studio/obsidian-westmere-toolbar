@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { COMMON_SYMBOLS as SYMBOLS } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
@@ -23,7 +23,7 @@ import {
 	insertComment,
 } from '../features/editor-commands';
 
-export function buildInsertTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildInsertTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// ---- Links group ----
 	const linkBtns: HTMLElement[] = [
 		createButton(plugin, {
@@ -172,17 +172,17 @@ export function buildInsertTab(plugin: ArcadiaPluginInterface, container: HTMLEl
 	addGroup(container, 'Embeds', embedBtns);
 }
 
-function openSymbolsDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openSymbolsDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu arcadia-symbols-dropdown' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu westmere-symbols-dropdown' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Insert symbol' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Insert symbol' });
 
-	const grid = dropdown.createDiv({ cls: 'arcadia-symbol-grid' });
+	const grid = dropdown.createDiv({ cls: 'westmere-symbol-grid' });
 
 	for (const sym of SYMBOLS) {
-		const btn = grid.createEl('button', { cls: 'arcadia-symbol-btn' });
+		const btn = grid.createEl('button', { cls: 'westmere-symbol-btn' });
 		btn.setAttribute('title', sym.name);
 
 		btn.createSpan({ text: sym.char });

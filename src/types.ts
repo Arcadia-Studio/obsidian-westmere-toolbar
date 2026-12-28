@@ -5,7 +5,7 @@ import type { LicenseStatus } from './license';
 // VIEW TYPE
 // ============================================================================
 
-export const VIEW_TYPE_TOC = 'arcadia-toc-view';
+export const VIEW_TYPE_TOC = 'westmere-toc-view';
 
 // ============================================================================
 // CONSTANTS
@@ -330,7 +330,7 @@ export interface ParsedScriptureRef {
 	endVerse?: number;
 }
 
-export interface ArcadiaToolbarSettings {
+export interface WestmereToolbarSettings {
 	activeTab: string;
 	// TOC
 	tocPinned: boolean;
@@ -367,7 +367,7 @@ export interface ArcadiaToolbarSettings {
 	isPro: boolean;
 }
 
-export const DEFAULT_SETTINGS: ArcadiaToolbarSettings = {
+export const DEFAULT_SETTINGS: WestmereToolbarSettings = {
 	activeTab: 'home',
 	tocPinned: false,
 	tocShowOnStartup: false,
@@ -417,9 +417,9 @@ export interface EditorContext {
  * Plugin interface used by modules to access plugin state and methods
  * without importing the plugin class directly (avoids circular imports).
  */
-export interface ArcadiaPluginInterface {
+export interface WestmerePluginInterface {
 	app: App;
-	settings: ArcadiaToolbarSettings;
+	settings: WestmereToolbarSettings;
 	// Computed license convenience getter
 	get isPremium(): boolean;
 	toolbarEl: HTMLElement | null;

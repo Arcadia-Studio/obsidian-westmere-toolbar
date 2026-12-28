@@ -1,12 +1,12 @@
 import { ItemView, WorkspaceLeaf, MarkdownView, setIcon, debounce } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 import { VIEW_TYPE_TOC } from '../types';
 
-export class ArcadiaTOCView extends ItemView {
-	plugin: ArcadiaPluginInterface;
+export class WestmereTOCView extends ItemView {
+	plugin: WestmerePluginInterface;
 	private debouncedRender: () => void;
 
-	constructor(leaf: WorkspaceLeaf, plugin: ArcadiaPluginInterface) {
+	constructor(leaf: WorkspaceLeaf, plugin: WestmerePluginInterface) {
 		super(leaf);
 		this.plugin = plugin;
 		this.debouncedRender = debounce(() => this.renderTOC(), 300, true);
@@ -18,7 +18,7 @@ export class ArcadiaTOCView extends ItemView {
 
 	async onOpen(): Promise<void> {
 		await super.onOpen();
-		this.containerEl.addClass('arcadia-toc-container');
+		this.containerEl.addClass('westmere-toc-container');
 		this.renderTOC();
 
 		this.registerEvent(
@@ -49,36 +49,36 @@ export class ArcadiaTOCView extends ItemView {
 
 		const activeView = this.getTargetView();
 		if (!activeView || !activeView.file) {
-			const empty = content.createDiv({ cls: 'arcadia-toc-empty' });
-			const iconContainer = empty.createDiv({ cls: 'arcadia-toc-empty-icon' });
+			const empty = content.createDiv({ cls: 'westmere-toc-empty' });
+			const iconContainer = empty.createDiv({ cls: 'westmere-toc-empty-icon' });
 			setIcon(iconContainer, 'file-text');
-			empty.createDiv({ text: 'Open a document to see its outline', cls: 'arcadia-toc-empty-text' });
+			empty.createDiv({ text: 'Open a document to see its outline', cls: 'westmere-toc-empty-text' });
 			return;
 		}
 
 		// Header
-		const header = content.createDiv({ cls: 'arcadia-toc-header' });
-		const titleRow = header.createDiv({ cls: 'arcadia-toc-title-row' });
-		const iconEl = titleRow.createSpan({ cls: 'arcadia-toc-header-icon' });
+		const header = content.createDiv({ cls: 'westmere-toc-header' });
+		const titleRow = header.createDiv({ cls: 'westmere-toc-title-row' });
+		const iconEl = titleRow.createSpan({ cls: 'westmere-toc-header-icon' });
 		setIcon(iconEl, 'list-tree');
-		titleRow.createSpan({ text: 'Contents', cls: 'arcadia-toc-title' });
+		titleRow.createSpan({ text: 'Contents', cls: 'westmere-toc-title' });
 
 		header.createDiv({
 			text: activeView.file.basename,
-			cls: 'arcadia-toc-filename'
+			cls: 'westmere-toc-filename'
 		});
 
 		const cache = this.app.metadataCache.getFileCache(activeView.file);
 		if (!cache?.headings || cache.headings.length === 0) {
-			const empty = content.createDiv({ cls: 'arcadia-toc-empty' });
-			empty.createDiv({ text: 'No headings in this document', cls: 'arcadia-toc-empty-text' });
+			const empty = content.createDiv({ cls: 'westmere-toc-empty' });
+			empty.createDiv({ text: 'No headings in this document', cls: 'westmere-toc-empty-text' });
 			return;
 		}
 
 		const editor = activeView.editor;
 		const cursorLine = editor.getCursor().line;
 
-		const list = content.createDiv({ cls: 'arcadia-toc-list' });
+		const list = content.createDiv({ cls: 'westmere-toc-list' });
 
 		for (let i = 0; i < cache.headings.length; i++) {
 			const heading = cache.headings[i];
@@ -89,13 +89,13 @@ export class ArcadiaTOCView extends ItemView {
 			const isActive = cursorLine >= heading.position.start.line && cursorLine < nextLine;
 
 			const item = list.createDiv({
-				cls: `arcadia-toc-item arcadia-toc-level-${heading.level}${isActive ? ' arcadia-toc-active' : ''}`,
+				cls: `westmere-toc-item westmere-toc-level-${heading.level}${isActive ? ' westmere-toc-active' : ''}`,
 			});
 
-			const bullet = item.createSpan({ cls: 'arcadia-toc-bullet' });
+			const bullet = item.createSpan({ cls: 'westmere-toc-bullet' });
 			bullet.textContent = heading.level <= 2 ? '\u25CF' : '\u25CB';
 
-			item.createSpan({ text: heading.heading, cls: 'arcadia-toc-text' });
+			item.createSpan({ text: heading.heading, cls: 'westmere-toc-text' });
 
 			item.addEventListener('click', () => {
 				const line = heading.position.start.line;

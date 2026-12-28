@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
 import { createDropdownTrigger, positionDropdown, closeDropdowns } from '../components/dropdown';
@@ -19,7 +19,7 @@ import {
 } from '../features/editor-commands';
 import { setIcon } from 'obsidian';
 
-export function buildHomeTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildHomeTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// ---- Clipboard group ----
 	const clipboardBtns: HTMLElement[] = [
 		createButton(plugin, {
@@ -161,12 +161,12 @@ export function buildHomeTab(plugin: ArcadiaPluginInterface, container: HTMLElem
 	addGroup(container, 'Alignment', [alignTrigger]);
 }
 
-function openHeadingDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openHeadingDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Heading style' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Heading style' });
 
 	const levels: { level: number; label: string }[] = [
 		{ level: 1, label: 'Heading 1' },
@@ -179,7 +179,7 @@ function openHeadingDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement
 	];
 
 	for (const { level, label } of levels) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, 'heading');
 		item.createSpan({ text: label });
@@ -191,9 +191,9 @@ function openHeadingDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement
 		});
 	}
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-divider' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-divider' });
 
-	const removeItem = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+	const removeItem = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 	const removeIcon = removeItem.createSpan();
 	setIcon(removeIcon, 'x');
 	removeItem.createSpan({ text: 'Remove heading' });
@@ -207,12 +207,12 @@ function openHeadingDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement
 	positionDropdown(plugin, dropdown, anchor);
 }
 
-function openAlignmentDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openAlignmentDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Text alignment' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Text alignment' });
 
 	const alignments: { icon: string; label: string; value: string }[] = [
 		{ icon: 'align-left', label: 'Align left', value: 'left' },
@@ -222,7 +222,7 @@ function openAlignmentDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLEleme
 	];
 
 	for (const { icon, label, value } of alignments) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, icon);
 		item.createSpan({ text: label });

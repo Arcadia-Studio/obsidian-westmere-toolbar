@@ -1,5 +1,5 @@
 import { Editor, Notice } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 import { CITATION_STYLES } from '../types';
 
 // ============================================================================
@@ -60,7 +60,7 @@ export function clearFormatting(editor: Editor): void {
 // COLOR COMMANDS
 // ============================================================================
 
-export function applyFontColor(plugin: ArcadiaPluginInterface, editor: Editor, color: string): void {
+export function applyFontColor(plugin: WestmerePluginInterface, editor: Editor, color: string): void {
 	const selection = editor.getSelection();
 	plugin.settings.lastFontColor = color;
 	void plugin.saveSettings();
@@ -74,7 +74,7 @@ export function applyFontColor(plugin: ArcadiaPluginInterface, editor: Editor, c
 	}
 }
 
-export function applyBackgroundColor(plugin: ArcadiaPluginInterface, editor: Editor, color: string): void {
+export function applyBackgroundColor(plugin: WestmerePluginInterface, editor: Editor, color: string): void {
 	const selection = editor.getSelection();
 	plugin.settings.lastBackgroundColor = color;
 	void plugin.saveSettings();
@@ -380,7 +380,7 @@ export function insertComment(editor: Editor): void {
 // THEOLOGY COMMANDS
 // ============================================================================
 
-export function insertScriptureBlock(plugin: ArcadiaPluginInterface, editor: Editor): void {
+export function insertScriptureBlock(plugin: WestmerePluginInterface, editor: Editor): void {
 	const cursor = editor.getCursor();
 	const t = plugin.settings.scriptureTranslation;
 	editor.replaceRange(

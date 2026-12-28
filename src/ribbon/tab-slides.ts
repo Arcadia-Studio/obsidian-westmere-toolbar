@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { SLIDE_LAYOUTS } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
@@ -31,7 +31,7 @@ const SLIDE_THEMES = [
 	{ name: 'Moon', value: 'moon', icon: 'moon' },
 ];
 
-export function buildSlidesTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildSlidesTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// ---- Presentation group ----
 	const presentBtns: HTMLElement[] = [
 		createButton(plugin, {
@@ -168,22 +168,22 @@ export function buildSlidesTab(plugin: ArcadiaPluginInterface, container: HTMLEl
 	addGroup(container, 'AI tools', aiBtns);
 }
 
-function openLayoutsDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openLayoutsDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Slide layouts' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Slide layouts' });
 
 	for (const layout of SLIDE_LAYOUTS) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, layout.icon);
 
 		item.createSpan({ text: layout.name });
 
-		item.createSpan({ cls: 'arcadia-dropdown-item-hint', text: layout.desc });
+		item.createSpan({ cls: 'westmere-dropdown-item-hint', text: layout.desc });
 
 		item.addEventListener('click', (e) => {
 			e.preventDefault();
@@ -199,15 +199,15 @@ function openLayoutsDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement
 	positionDropdown(plugin, dropdown, anchor);
 }
 
-function openThemesDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
+function openThemesDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement, ctx: EditorContext | null): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Slide theme' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Slide theme' });
 
 	for (const theme of SLIDE_THEMES) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, theme.icon);

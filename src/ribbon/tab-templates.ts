@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
 import {
@@ -8,7 +8,7 @@ import {
 	insertHorizontalRule,
 } from '../features/editor-commands';
 
-export function buildTemplatesTab(plugin: ArcadiaPluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
+export function buildTemplatesTab(plugin: WestmerePluginInterface, container: HTMLElement, ctx: EditorContext | null): void {
 	// ---- Quick Insert group ----
 	const quickBtns: HTMLElement[] = [
 		createButton(plugin, {

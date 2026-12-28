@@ -37,7 +37,7 @@ export class PremiumModal extends Modal {
 		const { contentEl } = this;
 		new Setting(contentEl).setName('Premium feature').setHeading();
 		contentEl.createEl('p', {
-			text: `"${this.featureName}" is part of Arcadia Toolbar premium.`,
+			text: `"${this.featureName}" is part of Westmere Toolbar premium.`,
 		});
 		contentEl.createEl('p', {
 			text: 'Purchase a license to unlock all premium features, or enter your existing license key below.',

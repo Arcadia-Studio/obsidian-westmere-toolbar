@@ -1,16 +1,16 @@
 ---
-file-role: arcadia
+file-role: westmere
 status: draft
 notebook: The Study
 created: 2026-05-28
 updated: 2026-05-28
 ---
 
-# Arcadia Toolbar v2.0: Tabbed Ribbon + Pinned TOC
+# Westmere Toolbar v2.0: Tabbed Ribbon + Pinned TOC
 
 ## Overview
 
-Redesign the Arcadia Toolbar plugin with a Microsoft Word-like tabbed ribbon interface and a OneNote-style pinnable Table of Contents sidebar.
+Redesign the Westmere Toolbar plugin with a Microsoft Word-like tabbed ribbon interface and a OneNote-style pinnable Table of Contents sidebar.
 
 ## Architecture
 
@@ -70,4 +70,4 @@ Redesign the Arcadia Toolbar plugin with a Microsoft Word-like tabbed ribbon int
 - Build: esbuild (existing config)
 - Target: ES2018
 - Dependencies: obsidian API only
-- View type: `arcadia-toc-view`
+- View type: `westmere-toc-view`

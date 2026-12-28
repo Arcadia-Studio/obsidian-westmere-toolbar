@@ -1,5 +1,5 @@
 import { MarkdownView, Notice, normalizePath } from 'obsidian';
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 
 /**
  * Private API wrappers. All private API access is isolated here using typed unknown casts.
@@ -7,7 +7,7 @@ import type { ArcadiaPluginInterface, EditorContext } from '../types';
  */
 
 /** Check if a community or core plugin is enabled. Uses private APIs: app.plugins / app.internalPlugins */
-export function isPluginEnabled(plugin: ArcadiaPluginInterface, pluginId: string): boolean {
+export function isPluginEnabled(plugin: WestmerePluginInterface, pluginId: string): boolean {
 	const appWithPlugins = plugin.app as unknown as {
 		plugins?: { enabledPlugins?: Set<string> };
 		internalPlugins?: { getEnabledPluginById?: (id: string) => unknown };
@@ -17,7 +17,7 @@ export function isPluginEnabled(plugin: ArcadiaPluginInterface, pluginId: string
 }
 
 /** Execute an Obsidian command by ID. Uses private API: app.commands.executeCommandById */
-export function executeCommand(plugin: ArcadiaPluginInterface, commandId: string): void {
+export function executeCommand(plugin: WestmerePluginInterface, commandId: string): void {
 	const commands = (plugin.app as unknown as { commands?: { executeCommandById?(id: string): boolean } }).commands;
 	const ran = commands?.executeCommandById?.(commandId) ?? false;
 	if (!ran) {
@@ -26,21 +26,21 @@ export function executeCommand(plugin: ArcadiaPluginInterface, commandId: string
 }
 
 /** Open a command result in a new split leaf */
-export function openInNewLeaf(plugin: ArcadiaPluginInterface, commandId: string): void {
+export function openInNewLeaf(plugin: WestmerePluginInterface, commandId: string): void {
 	const leaf = plugin.app.workspace.getLeaf('split');
 	plugin.app.workspace.setActiveLeaf(leaf);
 	executeCommand(plugin, commandId);
 }
 
 /** Get active editor context (editor + view), or null if not in editing mode */
-export function getActiveEditor(plugin: ArcadiaPluginInterface): EditorContext | null {
+export function getActiveEditor(plugin: WestmerePluginInterface): EditorContext | null {
 	const view = plugin.app.workspace.getActiveViewOfType(MarkdownView);
 	if (!view) return null;
 	return { editor: view.editor, view };
 }
 
 /** Get active markdown view (reading or editing) */
-export function getActiveMarkdownView(plugin: ArcadiaPluginInterface): MarkdownView | null {
+export function getActiveMarkdownView(plugin: WestmerePluginInterface): MarkdownView | null {
 	return plugin.app.workspace.getActiveViewOfType(MarkdownView);
 }
 
@@ -50,12 +50,12 @@ export function isReadingView(view: MarkdownView): boolean {
 }
 
 /** Get recently opened file paths, most recent first */
-export function getRecentFiles(plugin: ArcadiaPluginInterface): string[] {
+export function getRecentFiles(plugin: WestmerePluginInterface): string[] {
 	return plugin.app.workspace.getLastOpenFiles();
 }
 
 /** Get unresolved links. Uses private API: metadataCache.unresolvedLinks */
-export function getUnresolvedLinks(plugin: ArcadiaPluginInterface): Record<string, Record<string, number>> | null {
+export function getUnresolvedLinks(plugin: WestmerePluginInterface): Record<string, Record<string, number>> | null {
 	return (plugin.app.metadataCache as unknown as { unresolvedLinks?: Record<string, Record<string, number>> }).unresolvedLinks || null;
 }
 
@@ -63,7 +63,7 @@ export function getUnresolvedLinks(plugin: ArcadiaPluginInterface): Record<strin
 // REVIEW TAB HELPERS
 // ============================================================================
 
-export function showWordCountGoal(_plugin: ArcadiaPluginInterface, editor: { getValue(): string }): void {
+export function showWordCountGoal(_plugin: WestmerePluginInterface, editor: { getValue(): string }): void {
 	const text = editor.getValue();
 	const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
 	const targets = [250, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000];
@@ -82,7 +82,7 @@ export function showWordCountGoal(_plugin: ArcadiaPluginInterface, editor: { get
 /** The utterance started by this plugin, so unload only stops our own speech */
 let activeUtterance: SpeechSynthesisUtterance | null = null;
 
-export function readAloud(plugin: ArcadiaPluginInterface): void {
+export function readAloud(plugin: WestmerePluginInterface): void {
 	const view = plugin.app.workspace.getActiveViewOfType(MarkdownView);
 	if (!view) { new Notice('No active note'); return; }
 	const text = view.editor.getSelection() || view.editor.getValue();
@@ -116,7 +116,7 @@ export function cancelOwnSpeech(): void {
 	activeUtterance = null;
 }
 
-export function showDocStats(plugin: ArcadiaPluginInterface): void {
+export function showDocStats(plugin: WestmerePluginInterface): void {
 	const view = plugin.app.workspace.getActiveViewOfType(MarkdownView);
 	if (!view) { new Notice('No active note'); return; }
 	const text = view.editor.getValue();
@@ -138,7 +138,7 @@ export function showDocStats(plugin: ArcadiaPluginInterface): void {
 }
 
 /** Create unresolved pages in a "New Pages" folder */
-export async function createUnresolvedPages(plugin: ArcadiaPluginInterface): Promise<void> {
+export async function createUnresolvedPages(plugin: WestmerePluginInterface): Promise<void> {
 	const unresolvedLinks = getUnresolvedLinks(plugin);
 	if (!unresolvedLinks) {
 		new Notice('No unresolved links data available');
@@ -178,7 +178,7 @@ export async function createUnresolvedPages(plugin: ArcadiaPluginInterface): Pro
 			} catch (err) {
 				// Link names can contain characters or subpaths the vault rejects
 				failed++;
-				console.error(`Arcadia Toolbar: could not create "${filePath}"`, err);
+				console.error(`Westmere Toolbar: could not create "${filePath}"`, err);
 			}
 		}
 	}

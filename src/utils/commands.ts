@@ -1,5 +1,5 @@
 import { Command, Editor } from 'obsidian';
-import type { ArcadiaPluginInterface } from '../types';
+import type { WestmerePluginInterface } from '../types';
 import * as ec from '../features/editor-commands';
 import * as so from '../features/slide-operations';
 import * as ai from '../features/ai-integration';
@@ -7,7 +7,7 @@ import { addTableRow, deleteTableRow, setColumnAlignment, sortTableColumn, csvTo
 import { readAloud, stopSpeaking, showDocStats, createUnresolvedPages } from './dom';
 import { PremiumModal } from '../premium-modal';
 
-export function registerCommands(plugin: ArcadiaPluginInterface & { addCommand: (cmd: Command) => Command }): void {
+export function registerCommands(plugin: WestmerePluginInterface & { addCommand: (cmd: Command) => Command }): void {
 	const p = plugin;
 
 	/** Wrap a premium editor action: free users get the upgrade modal instead */

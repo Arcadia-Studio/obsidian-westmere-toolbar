@@ -1,5 +1,5 @@
 import { requestUrl } from 'obsidian';
-import type { ArcadiaPluginInterface, ParsedScriptureRef } from '../types';
+import type { WestmerePluginInterface, ParsedScriptureRef } from '../types';
 import { BOOK_LOOKUP, SCRIPTURE_REF_REGEX, COMMENTARIES, BIBLE_DICTIONARIES } from '../types';
 
 /** Cap the in-memory lookup cache so long sessions do not grow unbounded */
@@ -13,7 +13,7 @@ interface BibleApiResponse {
 	translation_name?: string;
 }
 
-function cacheSet(plugin: ArcadiaPluginInterface, key: string, value: string): void {
+function cacheSet(plugin: WestmerePluginInterface, key: string, value: string): void {
 	if (plugin.scriptureCache.size >= MAX_CACHE_ENTRIES) {
 		let oldest: string | undefined;
 		for (const key of plugin.scriptureCache.keys()) {
@@ -53,7 +53,7 @@ export function parseScriptureRef(text: string): ParsedScriptureRef | null {
 	};
 }
 
-export async function fetchBibleText(plugin: ArcadiaPluginInterface, ref: ParsedScriptureRef): Promise<string> {
+export async function fetchBibleText(plugin: WestmerePluginInterface, ref: ParsedScriptureRef): Promise<string> {
 	const trans = plugin.settings.hoverBibleTranslation.toLowerCase();
 	const verseRange = ref.endVerse
 		? `${ref.apiName} ${ref.chapter}:${ref.verse}-${ref.endVerse}`
@@ -79,7 +79,7 @@ export async function fetchBibleText(plugin: ArcadiaPluginInterface, ref: Parsed
 			result = escapeHtml(data.text.trim());
 		}
 
-		const formatted = `<div class="arcadia-popup-source">${escapeHtml(data.translation_name || trans.toUpperCase())}</div>${result}`;
+		const formatted = `<div class="westmere-popup-source">${escapeHtml(data.translation_name || trans.toUpperCase())}</div>${result}`;
 		cacheSet(plugin, cacheKey, formatted);
 		return formatted;
 	} catch (err: unknown) {
@@ -88,7 +88,7 @@ export async function fetchBibleText(plugin: ArcadiaPluginInterface, ref: Parsed
 	}
 }
 
-export async function fetchCommentary(plugin: ArcadiaPluginInterface, ref: ParsedScriptureRef): Promise<string> {
+export async function fetchCommentary(plugin: WestmerePluginInterface, ref: ParsedScriptureRef): Promise<string> {
 	const commentaryKey = plugin.settings.defaultCommentary;
 	const commentary = COMMENTARIES[commentaryKey];
 	if (!commentary) return 'Commentary not found';
@@ -112,7 +112,7 @@ export async function fetchCommentary(plugin: ArcadiaPluginInterface, ref: Parse
 		const doc = parser.parseFromString(chapterHtml, 'text/html');
 
 		const verseText = extractVerseCommentary(doc, ref.verse);
-		const formatted = `<div class="arcadia-popup-source">${escapeHtml(commentary.name)}</div>${verseText}`;
+		const formatted = `<div class="westmere-popup-source">${escapeHtml(commentary.name)}</div>${verseText}`;
 		cacheSet(plugin, cacheKey, formatted);
 		return formatted;
 	} catch (err: unknown) {
@@ -165,7 +165,7 @@ function extractVerseCommentary(doc: Document, verse: number): string {
 	return `No commentary found for verse ${verse}. Try browsing the full chapter on BibleHub.`;
 }
 
-export async function fetchDictionary(plugin: ArcadiaPluginInterface, ref: ParsedScriptureRef): Promise<string> {
+export async function fetchDictionary(plugin: WestmerePluginInterface, ref: ParsedScriptureRef): Promise<string> {
 	const dictKey = plugin.settings.defaultDictionary;
 	const dict = BIBLE_DICTIONARIES[dictKey];
 	if (!dict) return 'Dictionary not found';
@@ -177,7 +177,7 @@ export async function fetchDictionary(plugin: ArcadiaPluginInterface, ref: Parse
 	try {
 		await fetchBibleText(plugin, ref);
 
-		const result = `<div class="arcadia-popup-source">${escapeHtml(dict.name)}</div>` +
+		const result = `<div class="westmere-popup-source">${escapeHtml(dict.name)}</div>` +
 			`<em>Dictionary lookup for ${ref.canonical} ${ref.chapter}:${ref.verse}</em><br><br>` +
 			`<small>Tip: Dictionary mode works best with an AI API key configured. ` +
 			`Enable AI in settings for automatic term identification and lookup.</small>`;

@@ -1,4 +1,4 @@
-import type { ArcadiaPluginInterface, EditorContext } from '../types';
+import type { WestmerePluginInterface, EditorContext } from '../types';
 import { createButton } from '../components/button';
 import { addGroup } from '../components/group';
 import { createDropdownTrigger, positionDropdown, closeDropdowns } from '../components/dropdown';
@@ -62,7 +62,7 @@ const CANVAS_TEMPLATES: { name: string; icon: string; desc: string; content: str
 	},
 ];
 
-export function buildCanvasTab(plugin: ArcadiaPluginInterface, container: HTMLElement, _ctx: EditorContext | null): void {
+export function buildCanvasTab(plugin: WestmerePluginInterface, container: HTMLElement, _ctx: EditorContext | null): void {
 	// ---- Canvas group ----
 	const canvasBtns: HTMLElement[] = [
 		createButton(plugin, {
@@ -151,22 +151,22 @@ export function buildCanvasTab(plugin: ArcadiaPluginInterface, container: HTMLEl
 	addGroup(container, 'Diagrams', diagramBtns);
 }
 
-function openCanvasTemplatesDropdown(plugin: ArcadiaPluginInterface, anchor: HTMLElement): void {
+function openCanvasTemplatesDropdown(plugin: WestmerePluginInterface, anchor: HTMLElement): void {
 	closeDropdowns(plugin);
 
-	const dropdown = createDiv({ cls: 'arcadia-dropdown-menu' });
+	const dropdown = createDiv({ cls: 'westmere-dropdown-menu' });
 
-	dropdown.createDiv({ cls: 'arcadia-dropdown-title', text: 'Canvas templates' });
+	dropdown.createDiv({ cls: 'westmere-dropdown-title', text: 'Canvas templates' });
 
 	for (const tmpl of CANVAS_TEMPLATES) {
-		const item = dropdown.createEl('button', { cls: 'arcadia-dropdown-item' });
+		const item = dropdown.createEl('button', { cls: 'westmere-dropdown-item' });
 
 		const iconSpan = item.createSpan();
 		setIcon(iconSpan, tmpl.icon);
 
 		item.createSpan({ text: tmpl.name });
 
-		item.createSpan({ cls: 'arcadia-dropdown-item-hint', text: tmpl.desc });
+		item.createSpan({ cls: 'westmere-dropdown-item-hint', text: tmpl.desc });
 
 		item.addEventListener('click', (e) => {
 			e.preventDefault();
